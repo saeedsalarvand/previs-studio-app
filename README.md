@@ -2,14 +2,16 @@
   <img src="media/overview.jpg" alt="ShotTitan" width="100%" />
 </p>
 
-<h1 align="center">ShotTitan</h1>
+<h1 align="center">ShotTitan <sup>Beta</sup></h1>
 <p align="center"><b>3D previs &amp; virtual directing for filmmakers</b><br/>Build the set · block the actors · shoot coverage with real lenses · animate · light · steer the camera with your phone · export the animatic</p>
 
 <p align="center">
   <a href="https://github.com/saeedsalarvand/previs-studio-app/releases/latest/download/ShotTitan-Setup.exe"><b>⬇ Download for Windows</b></a>
 </p>
 
-<p align="center">Version 1.21.0 · Windows 10 / 11 · free · works fully offline</p>
+<p align="center">Version 1.21.0 (public beta) · Windows 10 / 11 · free · works fully offline</p>
+
+> **This is a public beta.** Everything works, but you may still meet bugs. Save often, and please tell us what breaks (see [Feedback](#feedback)).
 
 ---
 
@@ -18,7 +20,7 @@
 | | |
 |---|---|
 | 🎬 **Shots &amp; real lenses** | Cameras with focal length, sensor, aspect ratio (2.39 … 9:16), focus and frame guides; a shot list with per-shot adjustments. |
-| 🧱 **400 ready models** | Characters, animals, furniture, lamps and chandeliers, buildings and towers, vehicles, military, street kits, nature, props, film gear. |
+| 🧱 **1,000+ ready models** | Characters, animals, furniture, lamps and chandeliers, buildings and towers, vehicles, military, street kits, nature, props, film gear. |
 | ✨ **AI Director** | Describe a scene in any language — set, blocking, shots, camera moves and lighting are built for you. Offline from a brief, or with Claude — your Claude chat (no API key) or your own API key. |
 | 🎥 **Camera motion** | Dolly, crane, jib, orbit, arc, follow, handheld… plus timing, smoothing, tracking, rigs (steadicam, drone, car mount…) and shake. |
 | ✏️ **Draw Path** | Draw the camera’s route — or an actor’s, or a car’s — from the top view; it becomes the animation. |
@@ -33,6 +35,10 @@
 | 📋 **Storyboard PDF** | A panel per shot through its camera, with shot size, angle, lens, camera move, action and notes — one scene or the whole film. |
 | 🪄 **AI prompt & frames** | First / last frames of every shot plus an English prompt written from the real scene (shot size, angle, lens, move, actors, light) for Seedance, Kling, Veo, Runway and others — copy it, or export a ZIP for the whole sequence. |
 | 🎞️ **Animatic export** | Every shot through its camera into one MP4 with burn-ins (shot, lens, timecode), 720p to 4K. |
+| ✨ **Convert to Particles** | Turn a photo or a video into a 3D cloud of light points or a 3D picture you can fly a camera through — looks, colour grades, music-driven motion, explode / morph, video export; or save it as a 3D set for your scenes. |
+| 🛍️ **Product Ad &amp; Music video** | Product commercials with 150 camera moves and an automatic edit cut to the music; ready one-take shots for music videos. |
+| 🗣️ **Voices &amp; motion capture** | Lines of dialogue spoken by built-in voices (offline), and character motion captured from an ordinary phone video. |
+| ✂️ **Edit timeline** | Trim, split, ripple, transitions, clip speed and sound keyframes on one timeline for the whole film. |
 
 <p align="center">
   <img src="media/director.jpg" width="49%" alt="Director" />
@@ -59,6 +65,14 @@ A complete, illustrated guide in English, فارسی and Español is built into 
 - No account, no tracking. Projects are saved on your computer.
 - Phone control talks directly between your phone and your computer on your local network, encrypted.
 - The AI Director sends your scene description to Anthropic only when you use it, with **your** API key, which stays on your computer — or not at all, when you copy the prompt into your own Claude chat.
+
+## Feedback
+
+Found a bug or have an idea? Open an [issue](https://github.com/saeedsalarvand/previs-studio-app/issues) — a screenshot and a few words about what you did help a lot — or message the creator (links below).
+
+## Credits
+
+ShotTitan runs these open models on your own computer: Depth Anything V2 Small (depth, Apache-2.0), Kokoro-82M (voices, Apache-2.0), Whisper (speech, MIT) and MediaPipe Pose (motion capture, Apache-2.0). Character figures made with [Tripo AI](https://www.tripo3d.ai). Walking motion from the CMU Graphics Lab Motion Capture Database (mocap.cs.cmu.edu). Fonts: Inter and JetBrains Mono (SIL OFL).
 
 ## Creator
 
