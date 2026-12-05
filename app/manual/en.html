@@ -1,0 +1,716 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>ShotTitan · User manual</title>
+    <meta name="description" content="Complete user manual for ShotTitan — 3D previs and virtual directing for filmmakers." />
+    <link rel="stylesheet" href="manual.css" />
+  </head>
+  <body dir="ltr">
+    <header class="top">
+      <img class="logo" src="../icon-256.png" alt="ShotTitan" />
+      <span class="name">ShotTitan · User manual</span>
+      <nav class="langs" aria-label="Language">
+        <a href="en.html" class="on" lang="en">English</a>
+        <a href="fa.html">Persian</a>
+        <a href="es.html" lang="es">Español</a>
+      </nav>
+    </header>
+    <div class="layout">
+      <nav class="toc" aria-label="Contents">
+        <ol>
+          <li><a href="#welcome">Welcome</a></li>
+          <li><a href="#install">Install &amp; first launch</a></li>
+          <li><a href="#interface">The interface</a></li>
+          <li><a href="#pages">The five pages</a></li>
+          <li><a href="#navigate">Moving around the 3D view</a></li>
+          <li><a href="#build">Building a scene</a></li>
+          <li><a href="#models">Importing your own models</a></li>
+          <li><a href="#references">Reference images</a></li>
+          <li><a href="#cameras">Cameras &amp; lenses</a></li>
+          <li><a href="#shots">Shots</a></li>
+          <li><a href="#film">Film, scenes &amp; sets</a></li>
+          <li><a href="#keyframes">Timeline &amp; keyframes</a></li>
+          <li><a href="#edit">Editing (the Edit timeline)</a></li>
+          <li><a href="#dialogue">Dialogue (voices)</a></li>
+          <li><a href="#motion">Camera motion</a></li>
+          <li><a href="#livetake">Live take</a></li>
+          <li><a href="#freepath">Free path (drone, one-take, any camera)</a></li>
+          <li><a href="#drawpath">Draw Path (camera)</a></li>
+          <li><a href="#objects">Animating characters &amp; vehicles</a></li>
+          <li><a href="#mocap">Motion capture (from a video or a motion file)</a></li>
+          <li><a href="#audio">Sound (dialogue, music, effects)</a></li>
+          <li><a href="#lighting">Lighting</a></li>
+          <li><a href="#director">Director (AI scene building)</a></li>
+          <li><a href="#aiframes">AI Frames</a></li>
+          <li><a href="#screenplay">Screenplay → Film</a></li>
+          <li><a href="#camera-language">Camera words in a script</a></li>
+          <li><a href="#phone">Phone camera</a></li>
+          <li><a href="#animatic">Exporting an animatic</a></li>
+          <li><a href="#storyboard">Storyboard (PDF)</a></li>
+          <li><a href="#blender">Send to Blender (.glb)</a></li>
+          <li><a href="#productad">Product Ad studio</a></li>
+          <li><a href="#musicvideo">Music Video studio</a></li>
+          <li><a href="#aiexport">AI prompt &amp; frames</a></li>
+          <li><a href="#projects">Projects &amp; files</a></li>
+          <li><a href="#theme">Light or dark, and feedback</a></li>
+          <li><a href="#assistant">The assistant</a></li>
+          <li><a href="#shortcuts">Keyboard shortcuts</a></li>
+          <li><a href="#trouble">Troubleshooting</a></li>
+          <li><a href="#about">About</a></li>
+        </ol>
+      </nav>
+      <main>
+        <h1 id="welcome">ShotTitan</h1>
+        <p class="lead">3D previs and virtual directing for filmmakers: block a scene, place actors and props, set up cameras and lenses, shoot your coverage, animate, light — and export an animatic.</p>
+        <figure><img src="img/overview.jpg" alt="ShotTitan main window" /><figcaption>The Stage page: the five pages in the top bar, Assets | Scene (left), the 3D view with the transform tools and the View menu (centre), Inspector · Camera · Lighting (right), the tool rail (right edge), shots and keys (bottom).</figcaption></figure>
+        <p>ShotTitan runs in three ways, all with the same features:</p>
+        <ul>
+          <li><b>Desktop app</b> for Windows and macOS — works completely offline. Phone camera control is available here.</li>
+          <li><b>Web version</b> — open the website and work in the browser, nothing to install.</li>
+          <li>Projects are plain <code>.previs.json</code> files you can move between both.</li>
+        </ul>
+
+        <h2 id="install">Install &amp; first launch</h2>
+        <h3>Windows</h3>
+        <ol class="steps">
+          <li>Download <code>ShotTitan-Setup.exe</code> from the download page.</li>
+          <li>Run it. If Windows SmartScreen shows “Windows protected your PC”, click <b>More info → Run anyway</b> (the installer is not code-signed yet).</li>
+          <li>Choose the install folder and finish. Start ShotTitan from the Start menu or the desktop shortcut.</li>
+        </ol>
+        <h3>macOS</h3>
+        <ol class="steps">
+          <li>Download <code>ShotTitan-mac.dmg</code> (one build for Apple Silicon and Intel).</li>
+          <li>Open it and drag <b>ShotTitan</b> into <b>Applications</b>.</li>
+          <li>The first time, <b>right-click the app → Open → Open</b>. If macOS says the app “is damaged” or cannot be checked, open <b>System Settings → Privacy &amp; Security</b> and click <b>Open Anyway</b>, or run <code>xattr -dr com.apple.quarantine "/Applications/ShotTitan.app"</code> in Terminal.</li>
+        </ol>
+        <h3>Web version</h3>
+        <p>Open the web app link from the download page in Chrome, Edge or Safari (a computer with a reasonably modern graphics card is recommended). Your projects are saved in that browser.</p>
+        <h3>Home</h3>
+        <figure><img src="img/home.jpg" alt="Home screen with the prompt, the frame chips, five cards, Continue and Your films" /><figcaption>Home: describe a scene and press Plan it, pick the frame, or start from one of the five cards; Continue and Your films below.</figcaption></figure>
+        <p>The app opens on <b>Home</b>, not on the last film. At the top, a greeting and a box: <b>describe a scene or a shot</b> in a few words and press <b>Plan it</b> — a new film opens straight on the Director with your text in it. Under it, the <b>Frame</b> chips choose the frame of the new film's camera: <b>Landscape 16:9</b>, <b>Portrait 9:16</b>, <b>Square 1:1</b>, or any other format under <b>More formats</b>. Then six big cards: <b>From a screenplay</b> (a new film, then the Director ready for a script), <b>New film</b> (title and first scene), <b>Sample film</b> (a furnished living room with two actors and three shots), <b>Product ad</b> (the Product Ad studio with a new product), <b>Music video</b> (the Music Video studio) and <b>Open file…</b>. Below: <b>Continue</b> (the film you worked on last) and <b>Your films</b>, newest first, with search and sorting by date or name. Each card shows the cover, scenes, shots, length and when it was last edited; its <b>⋯</b> menu has Open, Rename, Duplicate and Delete. Drop a <code>.previs.json</code> file on Home to open it. Tick <b>Open the last film at launch</b> to skip Home. When a film is open, <b>Back to “…”</b> at the top (or <kbd>Esc</kbd>) returns to it. At the top right: <b>Feedback</b>, the manual, the light / dark switch and the version. Home also shows the creator — <b>Saeed Salarvand</b> — with his Instagram, Telegram and LinkedIn; the “Crafted by” credit in the bottom-right corner of the app opens the About card.</p>
+
+        <h3>Updates</h3>
+        <p>The desktop app checks for a new version each time it starts (and every few hours). <b>Windows</b>: the update downloads in the background, then <b>Restart and update</b> installs it — or it installs when you close the app. <b>macOS</b>: you are told a new version is out and <b>Download</b> opens it (macOS only lets signed apps replace themselves). <b>Help → Check for Updates…</b> checks now. Your projects are kept.</p>
+
+        <h2 id="interface">The interface</h2>
+        <table>
+          <tr><th>Area</th><th>What it is for</th></tr>
+          <tr><td><b>Top bar</b></td><td>Home (the logo), the film and scene, the project menu, saved state, undo / redo / history, the five <b>pages</b> in the middle, <b>Search</b> (<kbd>Ctrl</kbd>+<kbd>K</kbd>), Film / Product Ad / Music Video, <b>Feedback</b>, <b>Help</b> (manual, send feedback, about) and <b>Play</b>. The way out is the <b>Deliver</b> page (the fifth).</td></tr>
+          <tr><td><b>Tool rail</b> (right edge)</td><td>The tools of the page you are on, each an icon with its name (none on Write and Deliver; on Edit only New camera, Dialogue and More): <b>New camera</b> (new camera from the view, with or without a shot, a null target, or a camera framed on someone), <b>Camera path</b> (draw the camera's route), <b>Walk path</b> (for the selected person or vehicle), <b>Light</b>, <b>Aim point</b> (null target), <b>Live take</b>, <b>Phone</b>, <b>Dialogue</b> and <b>More</b>: import a model, alternate angle, camera keyframes on / off, export the project file, save now, user manual, send feedback and the <b>theme</b> (Dark · Light · Auto).</td></tr>
+          <tr><td><b>Over the 3D view</b></td><td>Select · Move · Rotate · Scale, World / Local, snapping (on / off, grid step, rotation step) and the <b>View</b> menu: grid, selection outline, solid objects, flat light, <b>Clay / Color</b> and <b>picture quality</b>. Bottom-left: whether object edits change <b>All shots</b> or <b>This shot</b>. In a camera view the View menu is at the top right.</td></tr>
+          <tr><td><b>Left panel</b> (Stage page)</td><td>Two tabs: <b>Assets</b> — more than 1,200 low-poly models (search, Favorites, Recent, My models, and every category in the <i>Category</i> list; double-click to add or drag into the view; <b>Import</b> your own) — and <b>Scene</b>: everything in the scene, grouped (cameras, characters, animals, props, vehicles, lights, environment). Click to select, eye icon to hide, lock to protect.</td></tr>
+          <tr><td><b>3D view</b> (centre)</td><td>The editor view (free) or a camera view (exactly what a shot camera sees). Every camera shows its name and lens; the active one glows. A small picture-in-picture shows the active camera.</td></tr>
+          <tr><td><b>Inspector · Camera · Lighting</b> (right)</td><td>Settings for the selection; everything about the shot camera; lights, setups, time of day and exposure.</td></tr>
+          <tr><td><b>Keys · Edit</b> (bottom)</td><td>Keys: the shots as cards (click to make one active, drag to reorder) and the timeline of the shot camera and every animated object. Edit: the whole film on one timeline.</td></tr>
+        </table>
+
+        <p>The <b>Help</b> menu (<b>?</b> in the top bar) has <b>User manual</b>, <b>Send feedback</b> and <b>About ShotTitan</b>. The slim line at the very bottom shows what is selected and the credits (“Crafted by” opens the About card).</p>
+        <figure><img src="img/view-menu.jpg" alt="The Scene tab on the left and the open View menu over the 3D view" /><figcaption>The <b>Scene</b> tab (everything in the scene, grouped) and the <b>View</b> menu: grid (<kbd>G</kbd>), selection outline, solid objects, flat light (<kbd>U</kbd>), models Clay / Color, picture quality.</figcaption></figure>
+        <figure class="tall"><img src="img/more-menu.jpg" alt="The More menu of the tool rail" /><figcaption>Tool rail → <b>More</b>: import a model, alternate angle, camera keyframes on / off, export the project file, save now, user manual, send feedback, theme.</figcaption></figure>
+
+        <h2 id="pages">The five pages</h2>
+        <p>The five pages are in the middle of the top bar, in the order a film is made: <b>Write · Stage · Camera · Edit · Deliver</b> (<kbd>Alt</kbd>+<kbd>1</kbd>…<kbd>5</kbd>). The 3D view is the same on every page — only what is around it changes — and the top bar and the tool rail stay on all of them.</p>
+        <table>
+          <tr><th>Page</th><th>What it is for</th></tr>
+          <tr><td><b>Write</b></td><td>The Director is the page: write a scene or a screenplay (or open a script file), plan it, build it. On the left: the film (sequences and scenes), who is in the open scene, and <b>Start here</b> — the next steps, ticked off as you go (✕ hides it).</td></tr>
+          <tr><td><b>Stage</b></td><td>The set: the library, the outliner and inspector, the keys timeline. The left panel has two tabs, <b>Assets</b> and <b>Scene</b>; over the view, the transform tools and the View menu; Walk path, Light and Camera are in the tool rail.</td></tr>
+          <tr><td><b>Camera</b></td><td>Shot by shot, looking through the shot camera: the shots on the left with their picture, camera, lens, length and move; <b>Frame the shot</b> on the right; the camera keys below.</td></tr>
+          <tr><td><b>Edit</b></td><td>The whole film on one big timeline, with the Media Pool; the view above plays the film.</td></tr>
+          <tr><td><b>Deliver</b></td><td>Every way out in one list: animatic video, storyboard PDF, AI frames, AI video prompts, Blender (.glb), the project file.</td></tr>
+        </table>
+        <p><b>Search</b> (<kbd>Ctrl</kbd>+<kbd>K</kbd>, or the magnifier in the top bar) finds any command, page, shot, camera, object or scene by typing a few letters; <kbd>Enter</kbd> runs it. <b>Right-click</b> works on the things you see: in the 3D view (frame it, new camera on it, where the move starts or ends, alternate angle, keys on/off), on a row of the scene list (frame it, new camera on it, walk path, duplicate, hide, delete), on a shot (look through, alternate angle, keys, duplicate, delete) and on the edit timeline. <b>New camera</b> in the tool rail adds a camera from the view or framed on someone, each with its shot.</p>
+
+        <p>Search also runs these actions: Director (the page or a window), new shot, new camera from this view, look through the camera / back to the editor view, play, key the camera, Auto Key, camera keyframes on / off, alternate angle, draw the camera path, draw a walk path, add a light, add a null target, describe the camera move, live take, phone camera, dialogue, import a model, show the Scene or the Assets tab, animatic, storyboard, AI frames, AI video prompts, export the project file, save now, Home, undo, redo, user manual, send feedback, theme (dark, light, follow the system) and About ShotTitan.</p>
+        <figure class="mid"><img src="img/search.jpg" alt="Search (Ctrl+K) with a word typed and the matching commands" /><figcaption><b>Search</b> (<kbd>Ctrl</kbd>+<kbd>K</kbd>): type a few letters, <kbd>Enter</kbd> runs the first match; each command shows its shortcut.</figcaption></figure>
+        <div class="row2">
+          <figure><img src="img/camera-page.jpg" alt="The Camera page" /><figcaption><b>Camera</b> page: the shots on the left, the view through the shot camera, <b>Frame the shot</b> on the right.</figcaption></figure>
+          <figure><img src="img/deliver.jpg" alt="The Deliver page" /><figcaption><b>Deliver</b> page: every output as a card; the view plays the film as it will be delivered.</figcaption></figure>
+        </div>
+
+        <h2 id="navigate">Moving around the 3D view</h2>
+        <table>
+          <tr><th>Mouse / key</th><th>Editor view</th></tr>
+          <tr><td>Left drag</td><td>Orbit around the point you look at</td></tr>
+          <tr><td>Middle drag, or <kbd>Shift</kbd> + left drag</td><td>Pan</td></tr>
+          <tr><td>Wheel</td><td>Zoom towards the cursor</td></tr>
+          <tr><td>Hold right button + <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd>, <kbd>Q</kbd>/<kbd>E</kbd></td><td>Fly (mouse looks around; <kbd>Shift</kbd> = faster, wheel = fly speed)</td></tr>
+          <tr><td><kbd>F</kbd></td><td>Frame the selection (or the whole scene)</td></tr>
+        </table>
+        <p>Press <kbd>C</kbd> to look <b>through the shot camera</b> and <kbd>C</kbd> again to come back. In camera view, piloting (<kbd>P</kbd>) moves the camera itself:</p>
+        <table>
+          <tr><th>Camera view input</th><th>What the camera does</th></tr>
+          <tr><td>Left drag</td><td>Pan / tilt (sensitivity follows the lens)</td></tr>
+          <tr><td>Middle drag</td><td>Truck left/right and pedestal up/down</td></tr>
+          <tr><td><kbd>Ctrl</kbd> + middle drag</td><td>Dolly in / out</td></tr>
+          <tr><td>Hold right button + <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd>, <kbd>Q</kbd>/<kbd>E</kbd></td><td>Move the camera through the set</td></tr>
+          <tr><td>Wheel · <kbd>Alt</kbd>/<kbd>Ctrl</kbd> + wheel</td><td>Dolly · zoom (focal length)</td></tr>
+        </table>
+        <figure><img src="img/camera-view.jpg" alt="Camera view" /><figcaption>Camera view with the lens bar (focal lengths, aspect ratio, guides).</figcaption></figure>
+
+        <h2 id="build">Building a scene</h2>
+        <ol class="steps">
+          <li><b>Add things</b>: double-click an asset, or drag it onto the floor, a table, a shelf… it lands on the surface under the cursor.</li>
+          <li><b>Place them</b>: select, then <kbd>W</kbd> move · <kbd>E</kbd> rotate · <kbd>R</kbd> scale (<kbd>Q</kbd> back to select). <kbd>S</kbd> toggles snapping, <kbd>X</kbd> world/local axes, <kbd>End</kbd> drops the selection onto what is below.</li>
+          <li><b>Solid objects</b> (View menu over the 3D view, on by default): nothing passes through anything. A character or piece of furniture you drag stops at walls and furniture and slides along them (stacking on top still works); a walk you key or draw goes round what is in the way (detour keys are added and re-planned when you change the walk); the Director never places people inside furniture and keeps them clear of walls; arms and hands ease back instead of going into a wall, a table or another person. Turn it off to overlap things on purpose.</li>
+          <li><b>Copy and paste</b>: <kbd>Ctrl</kbd>+<kbd>C</kbd> / <kbd>Ctrl</kbd>+<kbd>V</kbd> copy the selected people and things (each paste lands a little to the side; <kbd>Ctrl</kbd>+<kbd>Z</kbd> undoes it). Right-click a thing in the 3D view for Copy, Duplicate, Delete and Paste; the Scene list has Copy and Paste too. In the desktop app, right-click in any text box for Cut / Copy / Paste / Select all.</li>
+          <li><b>Organise</b>: <kbd>Ctrl</kbd>+<kbd>D</kbd> duplicate, <kbd>Ctrl</kbd>+<kbd>G</kbd> group, <kbd>H</kbd> hide, lock in the Scene tab, rename in the Inspector.</li>
+          <li><b>Give life</b>: in the Inspector, <b>Animation</b> adds a looping action (idle, talk, sit, type, wave, walk in place, wheels turning, birds flying…). To make things travel from A to B, see <a href="#objects">Animating characters &amp; vehicles</a>.</li>
+        </ol>
+        <div class="tip"><b>Tip.</b> Large spaces work: buildings, towers, roads, military vehicles and street kits are in the library, and the far clipping distance reaches several kilometres.</div>
+
+        <h3 id="look">Model look &amp; picture quality</h3>
+        <ul>
+          <li><b>Clay / Color</b> (View menu over the 3D view): <b>Clay</b> shows every library model in one slightly dark off-white, like an architectural model — shapes read through light, shadow and soft contact shadows. <b>Color</b> shows the models in their own colors. Asset thumbnails always show colors.</li>
+          <li><b>Wall and ceiling pieces</b>: wall cabinets, range hoods, mirrors, pictures, sconces, a wall-mounted TV or blinds go straight to their usual height when dropped on the floor; pendants, chandeliers, ceiling lights and ceilings hang from a 2.8 m ceiling. Drop them on a table or shelf and they stay there.</li>
+          <li><b>Replace a model</b>: select it, then Inspector → <b>Model</b> → <b>Replace…</b> shows models of the same family first (another sofa, another tree, another lamp), then similar ones, then the rest of the category. Position, rotation, size, color and per-shot changes stay. Tick <b>All … in the scene</b> to swap every copy at once (e.g. all dining chairs). Right-click a model → <b>Replace with…</b> does the same from the 3D view. Undo with <kbd>Ctrl</kbd>+<kbd>Z</kbd>.</li>
+          <li><b>Color of one model</b>: select it, then in the Inspector <b>Color</b> pick a swatch or <b>+</b> for any color (works on several selected models at once). <b>Default</b> gives it back the Clay / Color look.</li>
+          <li><b>Picture quality</b> (Low · Medium · High · Ultra, in the View menu): model detail (rounded edges, soft cushions, smoother curves), soft contact shadows (ambient occlusion), shadow sharpness and pixel density. Use Low on a weak graphics card, Ultra on a strong one. It is a view setting: projects do not change, and animatic / storyboard exports use the same quality.</li>
+        </ul>
+
+        <h2 id="models">Importing your own models</h2>
+        <p>Bring in your own 3D models — <b>.glb</b>, <b>.gltf</b> (self-contained), <b>.fbx</b> or <b>.obj</b>. Click <b>Import</b> (the ⬆ button beside the search) at the top of the Assets panel, choose rail → More → <b>Import a model…</b> or <kbd>Ctrl</kbd>+<kbd>K</kbd> “import”, or drop the file onto the window.</p>
+        <ul>
+          <li><b>Size</b>: files in centimetres or millimetres are recognised and converted to metres; type the real height to change it. The model stands on the floor, centred.</li>
+          <li><b>Look</b>: keep the model’s own materials, or use the clay look of the rest of the scene.</li>
+          <li><b>Kind</b>: prop, character, animal, vehicle or architecture — where it appears in the Scene list and how the AI prompts describe it.</li>
+          <li>Imported models are in <b>Assets → My models</b> for every project and scene, and work in reusable sets. The file is stored once; a saved project file includes it, so it opens on any computer.</li>
+          <li>Imported models are static: move them with keyframes (<kbd>K</kbd>) or Draw path — walk cycles are for the built-in characters.</li>
+        </ul>
+        <div class="note"><b>Note.</b> Draco-compressed files and .gltf files with separate texture files are not supported yet: export as .glb without Draco compression.</div>
+
+        <h2 id="references">Reference images</h2>
+        <figure><img src="img/reference.jpg" alt="A reference image over the camera frame" /></figure>
+        <ul>
+          <li><b>Over the camera frame</b> — select nothing so the shot settings show in the Inspector, then <b>Reference → Add image…</b>: a storyboard panel, a frame from a film you want to match, a location photo. In camera view (<kbd>C</kbd>) it lies over the frame; set its opacity, <b>Fit</b> (whole image) or <b>Fill</b> (cover the frame), hide it with the eye, replace or remove it. Each shot has its own; it is saved with the project and undoable.</li>
+          <li><b>As a panel in the scene</b> — <b>Import</b> in the Assets panel (or drop the file on the window) also takes <b>.png, .jpg, .webp</b>: the image stands on the floor as a double-sided panel, 1.5 m high by default. Use it as a backdrop, a view outside a window, or a mood board next to the set; it is in <b>My models</b> like imported models.</li>
+        </ul>
+
+        <h2 id="cameras">Cameras &amp; lenses</h2>
+        <p>Add a camera exactly where you are looking with <kbd>Shift</kbd>+<kbd>C</kbd>. The <b>New camera</b> menu of the tool rail does more: <b>From this view, with a new shot</b>, <b>From this view (camera only)</b>, <b>Null target</b>, or <b>On</b> a person or thing at <b>WS</b>, <b>MS</b>, <b>MCU</b> or <b>CU</b> (a camera already framed on them, with its shot). In the 3D view every camera is drawn as a small cinema camera with its <i>name · lens</i>; the active one glows and has a red tally light. Select a camera to set in the Inspector: focal length, sensor / film back, aspect ratio (2.39, 2.35, 1.85, 16:9, 4:3, 3:2, 1:1, 4:5, 9:16), focus distance and aperture, clipping. <kbd>[</kbd> and <kbd>]</kbd> cycle through cameras. The camera view shows the exact frame with safe areas and guides.</p>
+
+        <figure class="tall"><img src="img/camera-menu.jpg" alt="The Camera menu of the tool rail" /><figcaption>Tool rail → <b>New camera</b>: from this view (with or without a shot), a null target, or a camera on someone at WS · MS · MCU · CU.</figcaption></figure>
+
+        <h2 id="shots">Shots</h2>
+        <p>A <b>shot</b> is a camera plus a duration and its own adjustments. Press <kbd>N</kbd> (or <b>+ New</b> in the shot strip, <b>+</b> on the Camera page) to create a shot from the active camera, <kbd>1</kbd>–<kbd>9</kbd> to switch, <kbd>0</kbd> for the base scene.</p>
+        <ul>
+          <li><b>All shots / This shot</b> (the “edits:” chip at the bottom-left of the 3D view; top-left in a camera view): choose whether moving an object changes it everywhere, or only in the active shot (a “cheat” for this angle). Changed objects show a badge with <i>Reset to scene</i>.</li>
+          <li>Each shot keeps its own size, angle, notes, lighting tweaks and exposure — the shot list is built for you.</li>
+        </ul>
+
+        <h3 id="framing">Framing a shot (Frame the shot)</h3>
+        <p>Say what the shot is and the camera goes there. With a shot active (or its camera selected) the inspector shows <b>Frame the shot</b>: <b>On</b> (who or what — the person in view is picked for you), <b>Size</b> (EWS … ECU), <b>Angle</b> (eye, high, low, top, Dutch, ground), <b>Side</b> (front, ¾ left/right, side left/right, back — left and right are the subject’s), <b>Lens</b> (auto or 18–135 mm: the camera comes closer or stands back to keep the size). A wall or furniture behind the camera brings it in and widens the lens.</p>
+        <ul>
+          <li><b>Start here / End here</b>: the move starts (or ends) where the view is now — look through the camera and move it, or use the editor view. With no move yet the other end is the camera as it is set up, so there is a move straight away.</li>
+          <li>If the camera already <b>moves</b> in the shot, a change asks what it should do: <b>Move the whole move</b> (every key shifts by the same amount: the same move, reframed), <b>Key it at the playhead</b>, or <b>Switch the keys off</b>. Moving a keyed camera by hand shows the same choice over the view.</li>
+          <li><b>Alternate angle</b>: a new camera on the same moment from the other side, one size tighter, cut in right after the shot.</li>
+          <li><b>Keys on / off</b>: see below.</li>
+        </ul>
+
+        <h2 id="film">Film, scenes &amp; sets</h2>
+        <figure><img src="img/film.jpg" alt="The film timeline with five scenes above the keys" /><figcaption>The film timeline (<kbd>Shift</kbd>+<kbd>F</kbd>): every scene of the film in one row, coloured, with its shots; Play film, + Scene and ⋯ at its right.</figcaption></figure>
+        <p>A <b>film</b> is made of <b>sequences</b>, sequences of <b>scenes</b>, scenes of <b>shots</b>. Every scene has its own 3D set, lighting and time of day, cast, keyframes, shots and undo. The film button in the top bar (next to the scene name, e.g. <i>Sc 2/5</i>) lists every scene; click one to open it. Its menu also has <b>Screenplay → Film…</b>, <b>New scene…</b>, <b>Duplicate this scene</b>, <b>Add a project as a scene…</b>, <b>Set library…</b>, <b>Show film timeline</b> (<kbd>Shift</kbd>+<kbd>F</kbd>), <b>Export film animatic…</b> and <b>Film storyboard (PDF)…</b>. Projects you made before films each became a film of their own.</p>
+        <ul>
+          <li><b>New scene…</b> — name, sequence, and an empty set or a set from the library. <b>Duplicate this scene</b> copies set, cast, lights and shots. <b>Add a project as a scene…</b> copies another project into this film (the original stays as it is).</li>
+          <li><b>Film timeline</b> (<kbd>Shift</kbd>+<kbd>F</kbd>) — the whole film in one row: sequences, coloured scenes and their shots sized by duration, numbered <i>scene.shot</i> (3.2), with the running length. Click a shot to open its scene at that shot. Drag a scene’s header to reorder it, also into another sequence. Double-click names to rename. The film’s own undo / redo buttons undo order and name changes.</li>
+          <li><b>Play film</b> plays shot after shot and opens the next scene when one ends. <b>Export film animatic</b> (or <i>Whole film</i> / a sequence in the animatic dialog) renders every scene into one video.</li>
+        </ul>
+        <h3>Reusable sets</h3>
+        <p>Build a location once and use it in many scenes — the same bedroom at night in scene 1 and in daylight in scene 5, each with its own lighting, actors and animation.</p>
+        <ol class="steps">
+          <li>Open the <b>Set library</b> (film menu or the film timeline), name the set and click <b>Save set</b>. By default architecture, furniture &amp; props and vehicles are saved; lights and characters stay in the scene unless you tick them.</li>
+          <li>In <b>New scene…</b> pick the set, or click <b>Place in scene</b> in the library. The items are linked to the set: move, change or delete them freely in that scene — only that scene changes.</li>
+          <li>To change the set itself, edit it in a scene that uses it and choose <b>New version of “…”</b> → <b>Save new version</b>. Other scenes show <i>“The set has a new version”</i>: <b>Update scene</b> applies it (<kbd>Ctrl</kbd>+<kbd>Z</kbd> undoes it) and keeps what that scene changed itself; <b>Later</b> asks again next time; <b>Detach</b> makes the items the scene’s own.</li>
+        </ol>
+        <div class="tip"><b>Tip.</b> Models are shared, not copied: a set placed in ten scenes stores only the list of its items in each scene.</div>
+
+        <h2 id="keyframes">Timeline &amp; keyframes</h2>
+        <ol class="steps">
+          <li>Put the playhead at 0 s, frame the shot, press <kbd>K</kbd>.</li>
+          <li>Move the playhead, change the framing, press <kbd>K</kbd> again. Press <kbd>Space</kbd> to play.</li>
+        </ol>
+        <p>Drag diamonds to retime them, <kbd>Delete</kbd> removes, <kbd>Ctrl</kbd>+<kbd>C</kbd>/<kbd>V</kbd> copies camera keys, the <b>Interpolation</b> menu sets Smooth / Linear / Ease / Hold. <b>Auto Key</b> (<kbd>Shift</kbd>+<kbd>K</kbd>) keys every camera change automatically. Drag the end marker to change the shot length. <kbd>←</kbd>/<kbd>→</kbd> step one frame, <kbd>Shift</kbd>+<kbd>←</kbd>/<kbd>→</kbd> jump between keys. The <b>filter</b> button at the right of the timeline toolbar keeps rows for the <b>selected</b> objects only (as in Blender); other animated objects fold into one line — click it to show them all. The film strip above can be hidden with its arrow (or <kbd>Shift</kbd>+<kbd>F</kbd>); its <b>⋯</b> menu has sequences, the set library, exports and the film’s undo.</p>
+
+        <p><b>Camera keys on / off</b> (like a stopwatch): the <b>Keys on</b> button in the keys timeline (and the ⏱ button of the Edit timeline for the whole scene) switches the camera keyframes off <i>without deleting them</i> — for this shot or for every shot of the scene. Off, the camera holds its set-up, changes go to the set-up, and the move on the edit clip is crossed out; switch it on and the move is back.</p>
+
+        <h2 id="edit">Editing (the Edit timeline)</h2>
+        <figure><img src="img/edit.jpg" alt="The Edit page: Media Pool, the picture, V1 clips and a voices track" /><figcaption>The <b>Edit</b> page: the Media Pool (left), the picture, V1 with the shots and their moves, A1 with a dialogue line not voiced yet (dashed).</figcaption></figure>
+        <p>The tabs above the bottom panel switch between <b>Keys</b> (the active shot’s keyframes; <kbd>Space</kbd> plays and loops that shot) and <b>Edit</b> — a timeline like an editing program’s. In <b>Edit</b>, <kbd>Space</kbd> plays the <b>whole edit</b>: each shot follows the one before with its own camera, the music runs on through the cuts, and dialogue is heard under the picture that shows it. The Product Ad studio opens the Edit timeline by itself.</p>
+        <ul>
+          <li><b>V1</b> holds the shots end to end (thumbnails, the camera’s keyframes as small diamonds). <b>A1, A2…</b> hold the sounds, with waveforms. Each track header has lock, mute (<b>M</b>), solo (<b>S</b>), volume and a level meter; double-click a name to rename it; <b>Add audio track</b> adds Dialogue, Music or Effects.</li>
+          <li><b>Selection</b> (<kbd>A</kbd>): drag a clip to move it in the edit (<kbd>Alt</kbd>-drag copies it); drag its right end to trim the tail, its left end to trim the head — what follows closes up (ripple), and a trimmed head keeps the picture on the same moment of the action and of the camera move.</li>
+          <li><b>Trim</b> (<kbd>T</kbd>): drag a cut to <b>roll</b> it (one shot longer, the next shorter); drag inside a clip to <b>slip</b> it (same place and length, an earlier or later moment).</li>
+          <li><b>Blade</b> (<kbd>B</kbd>): click a clip or a sound to cut it there. <kbd>Ctrl</kbd>+<kbd>B</kbd> cuts at the playhead.</li>
+          <li><b>Snapping</b> (<kbd>N</kbd>) to cuts, sound edges, markers, the playhead and the music’s beats; hold <kbd>Shift</kbd> to drag freely. <kbd>Ctrl</kbd>+wheel zooms, <kbd>Shift</kbd>+<kbd>Z</kbd> fits the edit, the rows button changes the track height.</li>
+          <li>Sounds: drag to move (or to another track), drag the ends to trim, the white squares at the top corners for fades, the line across for the level. Right-click for fades, <b>Crossfade into the next sound</b>, level 100%.</li>
+          <li><b>Right-click a clip</b>: cut here, duplicate, delete, <b>Transition in</b> (Cut, Dissolve, Dip to black, Wipe — 0.25 to 2 s), colour label, open its keyframes. Transitions show live in camera view and are mixed into the exported video.</li>
+          <li><b>Markers</b> (<kbd>M</kbd>) on the ruler: drag to move, double-click to rename, right-click for colour. <b>In / Out</b> (<kbd>I</kbd>, <kbd>O</kbd>; <kbd>Alt</kbd>+<kbd>X</kbd> clears): playing stays between them (with Loop on it loops).</li>
+          <li>The <b>Media Pool</b> on the left. <b>Project</b>: the film like an editing program’s bins — every <b>sequence is a folder</b> with its scenes (<b>+ Sequence</b> makes one, <b>+</b> on a folder adds a scene, drag a scene onto another folder to move it, double-click to rename, click a scene to open it; the open scene lists its shots). <b>Cameras</b>: a picture of what each camera sees, a name that says it (size · who · lens), which shots use it; click the picture to look through it, double-click the name to rename, <b>Insert</b> / <b>Append</b> or drag onto V1. <b>Sounds</b>: import, or drag onto a track.</li>
+          <li><b>Gaps</b>: drag a clip along V1 and it leaves black time behind it; drop it on another clip to put it in that place instead. Right-click a clip → <b>Insert a 1 s gap before</b>; click a gap and <kbd>Delete</kbd> closes it; <b>⋯ → Close all gaps</b>.</li>
+          <li><b>+ Shot</b> (toolbar of the timeline, or the <b>+</b> at the end of V1): a new shot from the view or from any camera, at the playhead or at the end. The less-used tools (Trim, In / Out, loop, zoom, track height) are in <b>⋯</b>.</li>
+          <li>Each clip shows <b>its camera move</b> (e.g. <i>➚ Dolly in · Pan R</i>), worked out from its keys.</li>
+          <li><kbd>Delete</kbd> / <kbd>Backspace</kbd> removes what is selected: clips (the rest close up), sounds, markers. Deleting the ad’s music removes the music. Everything is one undo step.</li>
+          <li><b>Box selection</b>: drag on empty space to select the clips, sounds and markers under the box (<kbd>Shift</kbd> adds). Dragging the playhead plays short bites of the sound (scrub).</li>
+          <li><b>Volume keyframes</b>: <kbd>Alt</kbd>+click a sound’s level line to add a point, drag points to shape the level, <kbd>Alt</kbd>+click a point to delete it (right-click → Clear volume keyframes).</li>
+          <li><b>Speed</b> (right-click a clip → Speed, 25%–400%): slow motion or faster; the clip’s length on the edit follows, and sound linked to it plays at the same rate.</li>
+          <li><b>The whole film on one timeline</b>: every scene follows the one before (a strip of scene names above V1), the open scene is bright, the others dim — click one to open it. <kbd>Space</kbd> plays the film from the playhead through all its scenes.</li>
+          <li>When every shot starts in the action where it starts in the edit (one take, an ad) every track is free on the edit clock; in a cut film a dialogue track is <b>Linked</b> to the pictures and a music track is <b>Free</b> — the button in the track header switches it.</li>
+        </ul>
+        <table>
+          <tr><th>Keys (Edit timeline)</th><th>Action</th></tr>
+          <tr><td><kbd>Space</kbd> · <kbd>J</kbd> <kbd>K</kbd> <kbd>L</kbd></td><td>Play / stop the edit · back 1 s, stop, play</td></tr>
+          <tr><td><kbd>↑</kbd> <kbd>↓</kbd> · <kbd>←</kbd> <kbd>→</kbd> · <kbd>Home</kbd> <kbd>End</kbd></td><td>Previous / next cut · one frame · start / end</td></tr>
+          <tr><td><kbd>A</kbd> · <kbd>T</kbd> · <kbd>B</kbd> · <kbd>N</kbd></td><td>Selection · Trim · Blade · snapping</td></tr>
+          <tr><td><kbd>Ctrl</kbd>+<kbd>B</kbd> / <kbd>Ctrl</kbd>+<kbd>\</kbd> · <kbd>Ctrl</kbd>+<kbd>C</kbd>/<kbd>V</kbd> · <kbd>Ctrl</kbd>+<kbd>D</kbd></td><td>Cut at the playhead · copy / paste clips · duplicate</td></tr>
+          <tr><td><kbd>Q</kbd> · <kbd>W</kbd> (<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>[</kbd> / <kbd>]</kbd>)</td><td>Ripple trim the start / the end of the clip under the playhead to the playhead</td></tr>
+          <tr><td><kbd>E</kbd></td><td>Extend edit: roll the nearest cut to the playhead</td></tr>
+          <tr><td><kbd>,</kbd> <kbd>.</kbd> (<kbd>Shift</kbd>: 5 frames) · <kbd>Alt</kbd>+<kbd>,</kbd> <kbd>.</kbd></td><td>Slip the clip a frame (same place, earlier / later moment) · slide it between its neighbours</td></tr>
+          <tr><td><kbd>F</kbd></td><td>Match frame: this moment of the shot on the Camera page</td></tr>
+          <tr><td><kbd>M</kbd> · <kbd>I</kbd> <kbd>O</kbd> · <kbd>Alt</kbd>+<kbd>X</kbd></td><td>Marker · In / Out · clear In / Out</td></tr>
+          <tr><td><kbd>=</kbd> <kbd>-</kbd> · <kbd>Shift</kbd>+<kbd>Z</kbd></td><td>Zoom in / out · fit</td></tr>
+          <tr><td><kbd>Delete</kbd> · <kbd>Esc</kbd></td><td>Delete (ripple) · clear the selection</td></tr>
+        </table>
+
+        <h2 id="dialogue">Dialogue (voices)</h2>
+        <figure><img src="img/audio.jpg" alt="The Dialogue panel beside the Edit timeline" /><figcaption>The <b>Dialogue</b> panel on the Edit page: the line, who says it and when, its emotion and pace, <b>Voice it</b> · <b>Record</b> · <b>File</b>.</figcaption></figure>
+        <p>Characters can really speak. <b>Dialogue</b> in the tool rail (its number is how many lines the scene has; the <b>Dialogue</b> chip in the bottom bar closes it) opens the scene’s lines: who says what, when and how. A line gets its sound in one of three ways, and it goes on the <b>Voices</b> track, under the shots that show that moment:</p>
+        <ul>
+          <li><b>Voice it</b> — the built-in voice (Kokoro, English, 24 voices) speaks the line on this computer, free and offline. The first time it downloads its model (~90 MB) and keeps it. <b>Voice all</b> does every line without sound (or changed since).</li>
+          <li><b>Record</b> — your own voice with the microphone (press again to stop).</li>
+          <li><b>File</b> — a sound file (MP3, WAV, M4A, OGG, FLAC) for the line.</li>
+        </ul>
+        <p>Each line has a speaker (or an off-screen voice), a start time (seconds of the scene; <b>⇤ Playhead</b> puts it at the playhead), its words, an <b>emotion</b> (calm, happy, excited, sad, angry, scared, whisper, shout) and a pace. The built-in voice has no emotion control of its own: the emotion is given through pace, level and punctuation. <b>Character voices</b> sets each character’s voice and pace (▶ hears it); new characters get different voices that match the figure.</p>
+        <p>On the Edit timeline, right-click a clip → <b>Add dialogue here…</b>; lines without sound show as dashed boxes where they are said, and double-clicking a voiced line’s sound opens it. While a line plays, the speaker’s head moves a little with the voice (in exported videos too). Voiced lines are ordinary sounds: move, trim, fade them; deleting the sound keeps the line.</p>
+        <p>Importing a screenplay asks <b>Spoken dialogue?</b> before building: <b>Yes</b> voices every line (a parenthetical such as “(whispering)” or “(angry)” becomes the emotion); <b>No</b> keeps the lines in each scene without sound, to voice later.</p>
+
+        <h2 id="motion">Camera motion</h2>
+        <figure><img src="img/camera-motion.jpg" alt="The Moves tab with a subject, the Push In preset, the plan of the move and its options" /><figcaption>The <b>Moves</b> tab: subject Anna, the <b>Push In</b> preset, the plan of the move seen from above (green = start, red = end) and its options.</figcaption></figure>
+        <p>The <b>Moves</b> tab holds everything about the selected shot’s camera, in five parts: <b>1 Subject &amp; framing</b> · <b>2 Move</b> (Presets, Describe it, Free path, Draw path, Live take) · <b>3 Lens &amp; focus</b> · <b>4 Rig &amp; feel</b> · <b>5 Timing &amp; speed</b> (shot length and speed too); <b>Simple / Advanced</b> shows fewer or more controls. A move is designed in three steps:</p>
+        <ol class="steps">
+          <li><b>Subject</b> — what the camera is about: a character, any object or a <b>null target</b> (pick it from the list with pictures, click <b>Pick</b> and click it in the view, or <b>Selected</b>). Then where it sits in the frame: <b>Center</b>, <b>Left ⅓</b>, <b>Right ⅓</b>, <b>Eyes ⅓</b> (upper third) or <b>Custom</b>.</li>
+          <li><b>Move</b> — a preset (dolly in / out, push in, pan, tilt, truck, pedestal, crane, jib, boom, arc, orbit, circular, zoom, dolly zoom, follow, lead, side follow, over-the-shoulder, parallax, reveal, handheld, static), or <b>Describe it</b>: type the move in plain words, for example <i>“slow push in on Sarah until a close-up”</i>, <i>“orbit around the null target 180 degrees at 3 meters, low angle”</i>, <i>“crane up from her hands to a wide shot of the room”</i>, <i>“rack focus from Anna to the window”</i>, <i>“static low angle on David, 35mm”</i>. <b>Read</b> shows how it was understood (subject, move, numbers, rig, lens); words it did not understand are shown in amber, never ignored. Fix anything below, then Apply. (No AI is needed; with your Claude key, <b>Ask Claude to rephrase it</b> helps with unusual wording.)</li>
+          <li><b>Options</b> — every move has its own: an orbit has radius, start angle, sweep, direction, height, height change and look offset; a push has distance or an end size (“until a close-up”); a crane has start height, rise, reach, arc; a follow has distance, height, side offset and lag; a dolly zoom has its start and end lens. Every move also has start size, camera height (eye level, low, high, overhead), duration (0 = the whole shot), pace, easing, rig feel, a lens change, focus on the subject or a rack focus, and dutch. The plan above the options shows the move from above (green = start, red = end, yellow = the subject). <b>Apply</b> writes ordinary camera keys you can fine-tune on the timeline.</li>
+        </ol>
+        <p><b>Speed along the move</b> (in 5 Timing &amp; speed): a curve of the camera’s speed from start to end. Drag a point up for faster, down for slower; double-click a point to put it back. Shapes: <b>Even</b> (the same speed all the way), <b>Ease in &amp; out</b>, <b>Speed up</b>, <b>Slow down</b>, <b>Slow in the middle</b>. The move keeps its length and time and is always smooth. A drawn camera path moves at an even speed by default. <b>Reset</b> at the top of the tab erases the camera’s keyframes, move, layers and path in this shot (<kbd>Ctrl</kbd>+<kbd>Z</kbd> brings them back). A shot whose camera was deleted takes the camera you add or select next (its name shows at the top of the tab).</p>
+        <p>The camera first frames the subject as asked, then moves around it: the orbit circles it at the radius, the push goes toward it, the crane rises keeping it framed. A subject that moves (someone walking, a keyed null) is followed: it stays on its point of the frame. After Apply the move stays editable: change an option and it is made again at once (one undo step). If you changed its keys by hand since, Apply asks before replacing them (or offers to reshape your keys instead). Right-click a character or object in the view for <b>Camera: orbit around this</b> and <b>Camera: push in on this</b>.</p>
+        <p><b>Null targets</b> are points to aim at: a cross with its name, seen only in the editor (never in shots, thumbnails or exports). Add one with <b>Aim point</b> in the tool rail (or rail <b>New camera</b> → <b>Null target</b>, or <kbd>Ctrl</kbd>+<kbd>K</kbd>), from the subject list (<b>New null target here</b>) or with a right-click in the view (<b>Add null target here</b>). Move, rotate and key it like any object; put one between two people, key it to slide, and orbit around it. Right-click a character → <b>Parent null to this</b> puts a null on them, their head or a hand, so it follows them.</p>
+        <p><b>Parenting</b>: anything can follow anything — a null on a hand, a lamp on a car. In the scene list drag a row onto another, or right-click → <b>Parent to…</b> / <b>Clear parent</b>; the Inspector has a <b>Parent</b> section (with <b>Pick</b> and the joint). Things keep their place when parented or freed.</p>
+        <p>Below the three steps, cinematic layers change how the keys play without touching them:</p>
+        <table>
+          <tr><th>Layer</th><th>What it does</th></tr>
+          <tr><td>Timing</td><td>Ease in/out, constant speed, speed ramps, holds</td></tr>
+          <tr><td>Path</td><td>Shape the A→B move into an arc, orbit, crane or straight line</td></tr>
+          <tr><td>Smoothing · Polish</td><td>Remove bumps; analyse and fix jerky moves</td></tr>
+          <tr><td>Tracking · Composition</td><td>Keep a subject in frame, on a chosen screen position</td></tr>
+          <tr><td>Rig · Shake</td><td>Tripod, handheld, shoulder, gimbal, steadicam, dolly, slider, crane, jib, drone, car mount, cable cam; camera shake by style</td></tr>
+        </table>
+        <p><b>Bake</b> writes the result into plain keyframes; <b>Restore</b> brings the original take back.</p>
+
+        <h3 id="livetake">Live take — operate the camera</h3>
+        <p>In <b>Move → Live take</b> (or <b>Live take</b> in the tool rail, or <kbd>Ctrl</kbd>+<kbd>K</kbd>) you operate the shot camera yourself while the shot plays, like a camera operator. Press <b>Record take</b>: a count-in (3 s, or Off / 5 s) lets you frame up — <b>Roll now</b> or <kbd>Space</kbd> starts at once — then the shot plays from its start and every movement is recorded. <kbd>Space</kbd> or <b>Stop &amp; keep</b> keeps the take, <kbd>Esc</kbd> or <b>Cancel</b> throws it away; the take also ends with the shot. Choose <b>¾×</b>, <b>½×</b> or <b>¼×</b> speed to operate more calmly — the take is still in real time (no sound then). It works in the camera view and with the small picture of the editor view (keys and gamepad; the mouse only in the camera view). <b>Start</b>: <i>Shot start</i>, or <i>Playhead</i> — the take rolls from the playhead (a punch-in: the keys before it stay) and the music plays from that point of the song. With <b>Music</b> on, the song already plays during the count-in, so the take rolls on the beat. This works in every project with a song or a music track, and with the phone camera too.</p>
+        <figure><img src="img/live-take.jpg" alt="A live take recording through the shot camera" /><figcaption>A take is recording: REC and the time over the view, the keys and mouse hints; on the right Stop &amp; keep, Cancel, speed, count-in, smoothing, assist and axes.</figcaption></figure>
+        <table>
+          <tr><th>Input</th><th>Controls</th></tr>
+          <tr><td>Mouse (camera view)</td><td>Drag = pan / tilt · middle drag = truck / crane · <kbd>Ctrl</kbd>+middle = dolly · wheel = dolly · <kbd>Alt</kbd>+wheel = zoom</td></tr>
+          <tr><td>Keys</td><td><kbd>W</kbd> <kbd>S</kbd> dolly · <kbd>A</kbd> <kbd>D</kbd> truck · <kbd>Q</kbd> <kbd>E</kbd> crane · arrows pan / tilt · <kbd>Z</kbd> <kbd>X</kbd> zoom · <kbd>R</kbd> <kbd>F</kbd> focus · <kbd>[</kbd> <kbd>]</kbd> roll · <kbd>Shift</kbd> faster, <kbd>Alt</kbd> finer</td></tr>
+          <tr><td>Gamepad</td><td>Left stick truck / dolly · right stick pan / tilt · triggers crane (or zoom) · bumpers zoom · d-pad focus / roll · <b>A</b> start / stop · <b>B</b> cancel</td></tr>
+          <tr><td>Phone</td><td><b>Phone</b> opens the phone camera; its REC records a take here too</td></tr>
+        </table>
+        <p>Options: <b>Speed</b> (1× ¾× ½× ¼×), <b>Count-in</b>, <b>Smoothing</b> (how smooth the keys are), <b>Assist</b> (keeps the subject from section 1 in frame while you operate, with a strength), <b>Axes</b> (<i>All free</i>, <i>Pan only</i>, <i>Pan &amp; tilt</i>, <i>Dolly</i>, <i>Crane</i>; each axis in Advanced), and in Advanced: sensitivity, invert Y, dead zone, <b>Feel</b> (operate with the weight of a steadicam, crane, drone… or <i>Direct</i>) and the gamepad <b>Triggers</b> (crane or zoom). The options are kept in this browser. Every take is kept in the <b>Takes</b> list (inputs, length, keys, speed): ▶ plays it, the round button uses it, the bin deletes it, <b>Smooth</b> re-makes the keys of the take in use. Each of these is one undo step. Using a take switches off the tracking, composition and rig layers (they would change what you operated).</p>
+
+        <h3 id="freepath">Free path — drone moves, long one-takes, any camera</h3>
+        <figure><img src="img/free-path.jpg" alt="A free camera path over a waterfront: the route, its points, small cameras along it and the lines to what it looks at" /><figcaption>Editing a free path in the top view: the route (blue), its points (yellow; green = start, red = end), small cameras along it, the lines to what each point looks at (dashed violet), the picked point’s fields in the panel, and the path’s settings in the Moves tab.</figcaption></figure>
+        <p>In <b>Move → Free path</b> the camera can go anywhere, for as long as you like (20 seconds to several minutes, no cuts): a list of <b>points</b> the camera flies through on a smooth curve. Each point is a place in space or is <b>tied to a thing</b> — a person, a car, a building, any object or null — and moves with it if it moves (a walker, a driving car). Each point says where the camera <b>looks</b> from there (a thing, <i>ahead</i>, or a manual pan / tilt), its <b>height</b> and, if you want, its <b>time</b>, speed, how it gets there (<i>linear</i>, <i>ease in / out</i>, <i>speed ramp</i>, <i>whip then settle</i>, <i>overshoot</i>, <i>hold then go</i>), a <b>hold</b> there, a circle round its thing, the lens (the camera <b>zooms</b> between points), <b>roll</b> (a dutch, or 180° / 360° for a barrel roll), <b>focus</b> on another thing (rack focus), the <b>feel</b> of the next stretch and <b>pass through</b> (fly through a window or a wall on purpose). Times you do not set are made at one even speed, with a gentle start and end.</p>
+        <p>Three ways to make it, all giving the same editable path:</p>
+        <ol class="steps">
+          <li><b>Say it</b> — type where the camera goes and press <b>Make the path</b>, e.g. <i>“Start far away over the sea, fly toward the man, circle him once, then rise over the buildings and fly toward the bridge.”</i>, <i>“Come from the end of the street at 30 meters high, drop down to eye level in front of the man, circle him, then fly away over the cars. 40 seconds.”</i>, <i>“Fly low along the river, pass under the bridge, rise up and reveal the city.”</i> or <i>“Start on a close-up of her hands at 85mm, pull back and rise to a wide at 24mm, swing around behind her, then FPV dive down the stairwell and fly out the window over the street, rolling 180°, slow down and settle on the car. 45 seconds.”</i> Each part becomes points tied to what it names; the chips show how it was read, words not understood and names not in the scene are shown in amber, never dropped. A sentence with <i>fly</i> / <i>FPV</i> typed in <b>Describe it</b> comes here by itself.</li>
+          <li><b>Draw it</b> — <b>Draw in top view</b> (or <b>Edit in top view</b>): click the ground to add a point (<kbd>Ctrl</kbd>+click puts it between two), drag a line to add several, drag a point to move it (<kbd>Shift</kbd>+drag = up / down), right-click a point for <b>Look at…</b>, <b>Tie to…</b>, <b>Circle it</b>, <b>Hold</b>, <b>Insert a point after</b>, <b>Delete</b>; <kbd>Delete</kbd> removes the picked point; <kbd>Enter</kbd> / <kbd>Esc</kbd> or <b>Done</b> leaves.</li>
+          <li><b>FPV by points</b> — fly it like an FPV quad: click the ground in the top view for points 1, 2, 3… (each shows its number), then set how high it flies at each in the <b>Side view</b> along the bottom (the route unrolled over the ground and whatever stands under it — drag a point up or down; low over the ground is a dive). The panel sets the <b>speed</b> (Calm, Cruise, Fast, Race — the shot lasts as long as the route takes), <b>Skim at</b> 1 / 2.5 / 6 m (every point brought that close over what is under it) and the <b>lean in turns</b> (Level, Natural, Strong). The flight between the points is made smooth: real FPV speeds and slower round tight bends, eased turns of the view, a lean that comes in and settles, a start from still and a level landing.</li>
+          <li><b>Fly it</b> — record a <b>Live take</b> (switch on <b>Drone</b> to fly floating and banking into turns), then <b>Make … an editable path</b>: the take becomes a few points with its times and aim.</li>
+        </ol>
+        <p><b>FPV</b> (the drone button on the right rail) is the quick way to an FPV shot. At the top, set the <b>Shot length</b> first — the points you drop and the words you say fit into it. Then either <b>say the flight</b> (<i>“FPV, dive down the street, swing round the man, out over the cars”</i>), or <b>place points in the scene</b>: fly the 3D view (hold the right mouse button and use <kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd>, <kbd>Q</kbd> / <kbd>E</kbd> for down / up) and press <kbd>Enter</kbd> (or <b>Add point here</b>) to drop a point where the view is, at any height; or click points from above. Each numbered point has <b>Looks at</b> (pick a person or thing in the list or with the crosshair, straight in the view), <b>Aim by hand</b> (the view goes to the point; drag to look, <b>Use this view</b> keeps the angle), <b>Gets here at</b> and <b>Stays here</b> (seconds) and <b>Roll here</b>. <b>Speed</b>, <b>Lean</b> and <b>Lens</b> set the feel; <b>Smoothness</b> (low: exactly through your points; high: a long soft line) and <b>Turn speed</b> (how fast the view may turn, 30–300°/s). <b>Watch</b> plays it through the shot camera; <b>Clear</b> starts again. Every change is one undo step. The flight can be said in Persian too (what it was read as is shown under the box). <b>Try</b> offers ready flights for what is in the scene (<i>Orbit</i>, <i>Dive in</i>, <i>Chase</i>, <i>Fly past</i>): a click writes one into the box. <i>“Pass under the table”</i> or <i>“under the bridge”</i> flies under it; a flight that opens with a dive starts up high; indoors it stays under the ceiling. <b>Show</b> fits the scene view round the whole line of the flight; while you <b>Watch</b>, the panel folds to a small bar with <b>Stop</b>. The panel goes in three numbered steps (say it · or place the points · how it flies). <b>In this scene</b> lists the names you can use in the words — a click writes one in — and plain words are enough: <i>“a cool shot around the car”</i> is a circle round it. <i>“The door at the end”</i> is the far one; in a corridor the flight stays low and inside the walls. When a route cannot be flown in the length you asked, the shot is made longer and the panel says so — after “far away” and “high above” have first been brought as near as the time needs. Between trees an FPV flies among the trunks, under the crowns; it circles a person at about their own height; on a roof-top set <i>“dive off the edge of the roof”</i> goes over the nearest edge and down between the buildings; a shut door the flight goes through is stood open.</p>
+        <p><b>Path</b> settings: <b>Length</b> (the shot lasts as long), <b>Feel</b> — <i>Drone</i> (smooth, banks gently), <i>FPV</i> (fast, strong banking, dives and rolls), <i>Crane</i>, <i>Dolly / track</i> (keeps its height), <i>Steadicam</i> (soft sway), <i>Handheld</i> (shake), <i>Car mount</i> (rides with a vehicle), <i>Static</i> — also per stretch in a point; <b>Ease in / out</b>, <b>Bank in turns</b>, <b>Look turns</b> (how long the look takes to go from one target to the next), <b>Avoid things</b>: the path goes up over low things and around tall ones (buildings, people, cars), never under the ground, and lists what it went around; switched off, or on a stretch set to <i>pass through</i>, it only warns. The path is drawn in the 3D view (route, points with a line to the ground, small cameras along it, look lines). It plays as ordinary camera keys, so the animatic, AI prompts and storyboard work as for any move; every change is one undo step, and the path stays on the shot to be edited again. In a screenplay, a flying camera in the action (<i>“The drone flies low along the river…”</i>, <i>“Start far away…, fly toward…”</i>) is read the same way and built as one long shot.</p>
+
+        <h2 id="drawpath">Draw Path (camera)</h2>
+        <figure><img src="img/draw-path.jpg" alt="Draw Path" /><figcaption>Draw the camera route from above — it becomes the camera move.</figcaption></figure>
+        <ol class="steps">
+          <li>Click <b>Camera path</b> in the tool rail (or <kbd>Shift</kbd>+<kbd>D</kbd>, or Moves tab → Move → <b>Draw path</b>). The view switches to the top of the scene.</li>
+          <li>Draw the route with the <b>left mouse button</b>. <kbd>Shift</kbd>+drag continues the same line. Right / middle drag pans, wheel zooms.</li>
+          <li>Set the <b>start and end height</b>, where the camera <b>looks</b> (<i>Along path</i>, <i>At subject</i> — choose a character, or <i>Fixed</i>), the duration, <i>Ease</i> or <i>Constant</i> speed, smoothing and <i>Bank</i> (drone-style roll in turns).</li>
+          <li><b>Apply path</b> (or <kbd>Enter</kbd>) writes the keys on the active shot’s camera (a new camera and shot if none is active). <kbd>Esc</kbd> cancels.</li>
+        </ol>
+
+        <h2 id="objects">Animating characters &amp; vehicles</h2>
+        <figure><img src="img/object-animation.jpg" alt="A character walking along a keyed route" /><figcaption>A character walking its route; each animated object gets a green row in the timeline.</figcaption></figure>
+        <h3>With keyframes</h3>
+        <ol class="steps">
+          <li>Select the character (or car), put the playhead where the move starts and press <kbd>K</kbd> (or <b>Key here</b> in the Inspector’s <b>Movement</b> section).</li>
+          <li>Move the playhead, move the object with the gizmo — once an object has keys, moving it writes a key at the playhead automatically.</li>
+          <li>Press <kbd>Space</kbd>. The object travels between its keys.</li>
+        </ol>
+        <h3>With a drawn route</h3>
+        <figure><img src="img/object-route.jpg" alt="Drawing a route for a character" /></figure>
+        <p>Select the person or vehicle and click <b>Walk path</b> in the tool rail (or <b>Draw path</b> in the Inspector’s <b>Movement</b>), draw where it should go (it starts from where it stands), pick a speed — <i>Sneak / Walk / Jog / Run</i> for people, <i>15–80 km/h</i> for cars — and <b>Apply route</b>. Draw again from a later playhead to chain moves (“walk to the table, then run to the door”).</p>
+        <h3>What happens automatically</h3>
+        <ul>
+          <li><b>Gait by speed</b>: standing still → idle, slow → walk, faster → jog, fast → run, with smooth transitions. Feet do not slide: the steps follow the distance travelled. Or choose a fixed gait in <b>Gait</b>.</li>
+          <li><b>Face travel</b>: the body turns towards where it goes, and keeps facing that way when it stops. Turn it off to control rotation with keys.</li>
+          <li><b>Vehicles</b>: wheels roll by distance and the front wheels steer into turns; parked cars straighten their wheels.</li>
+          <li>Between moves, a character plays its own animation (for example <i>Talk</i> or <i>Wave</i>) if it has one.</li>
+          <li>The action is <b>shared by every shot</b> (continuity across your coverage). In a shot’s settings, <b>Action from</b> lets a shot start later in the action.</li>
+        </ul>
+
+        <h3>Changes of action over time</h3>
+        <p>In the Inspector’s <b>Animation</b> section, <b>Changes over time → At playhead</b> makes a character do something else from that moment of the scene on: stands talking, then <b>sits</b> at 6 s, then stands up and <b>waves</b> at 12 s. Change the time or the action in the list, or remove it (all undoable). Walking between keyed marks stays automatic — the action plays whenever the character stands still. The Director and Screenplay → Film write these changes too (“walks to the sofa and sits”).</p>
+
+        <h2 id="mocap">Motion capture (from a video or a motion file)</h2>
+        <p>Record a person with your phone and give that movement to any character — free, on your own computer, no internet needed.</p>
+        <ol>
+          <li>Select a character. In the Inspector’s <b>Animation</b> section click <b>Motion from video…</b> (or press <kbd>Ctrl</kbd>+<kbd>K</kbd> and type “motion”).</li>
+          <li><b>Choose video…</b> The person’s skeleton is drawn over the paused frame, so you can see they were found.</li>
+          <li>Move to the start of the movement and click <b>Set in</b>, then to its end and click <b>Set out</b>. With several people in the picture, pick <b>Largest</b> or <b>Nearest the center</b>.</li>
+          <li>Click <b>Capture</b>. The app goes through the video frame by frame (on a computer without a graphics card this takes about a second per frame). Then the character on the right moves with the video; play or scrub to compare.</li>
+          <li>Choose <b>Loop</b> (the end blends into the start and it stays on its spot) or not (played once, walking kept), the <b>Smoothing</b>, a name, then <b>Save motion</b>. The selected character plays it at once; every other character finds it under <b>Animation → My motions</b>. One <kbd>Ctrl</kbd>+<kbd>Z</kbd> undoes it. <b>Keep in my library</b> also offers it in your other projects.</li>
+        </ol>
+        <p><b>Import motion file…</b> next to it reads BVH files and the animation inside FBX or GLB files — for example Mixamo downloads (FBX Binary, with or without skin, 30 fps). They are fitted to the app’s skeleton the same way.</p>
+        <p>Tips for a good capture: the whole body in the picture, feet included; a steady phone (on a tripod or a shelf) at waist height; good light; fitted clothes; 3–4 m away; one person at a time. What is hard: hands and fingers (they follow the forearm), the face (characters have none), a person turning their back fully, fast spins, lying on the floor, and how far away from the camera they walk (sideways movement is better than toward the camera).</p>
+
+        <h2 id="audio">Sound (dialogue, music, effects)</h2>
+        <p>In the timeline, <b>Add sound → Dialogue / Music / Effects</b> puts an audio file (MP3, WAV, M4A/AAC, OGG, FLAC) at the playhead. Sounds live on the <b>scene’s continuous time</b> — the same clock the actors move on — so every shot hears the part of the scene it shows, and a line stays in sync across cuts.</p>
+        <ul>
+          <li>Each track has <b>M</b> (mute), <b>S</b> (solo) and a volume slider; a sound already on a track makes the next one go to a new track of the same kind.</li>
+          <li>Drag a sound left / right to move it in time, up / down to another track; hover it and click × to delete. Everything is undoable.</li>
+          <li>Playback plays the sound with the picture; <b>Export animatic</b> (scene, sequence or whole film) writes it into the video.</li>
+          <li>Sound files are kept once in this browser / computer and saved inside project files.</li>
+        </ul>
+
+        <h2 id="lighting">Lighting</h2>
+        <figure><img src="img/lighting.jpg" alt="Lighting panel" /></figure>
+        <ul>
+          <li><b>Setups</b>: one click places a full lighting setup around the subject and camera — three-point, high-key, low-key, Rembrandt, split, butterfly, silhouette, golden hour, moonlight, window light, neon and firelight.</li>
+          <li><b>Lights</b>: spot, point, area and sun; colour in Kelvin, intensity in stops (±1 stop buttons), softness, beam, shadows, effects (flicker, candle, fire, TV, pulse, police, lightning). <b>Light</b> in the tool rail or <kbd>Shift</kbd>+<kbd>L</kbd> adds a spot; <b>Add light</b> in the Lighting tab (<kbd>L</kbd>) adds a spot, soft box, point or directional light.</li>
+          <li><b>Practicals</b>: lamps, chandeliers, sconces and other fixtures can switch on their own light (Inspector → <i>Switch on light</i>).</li>
+          <li><b>Time of day</b> moves the sun and sky; <b>Exposure</b> brightens or darkens the whole picture. Both can be set per shot.</li>
+          <li><b>Solo</b> a light to see what it does alone.</li>
+        </ul>
+
+        <h2 id="director">Director (AI scene building)</h2>
+        <figure><img src="img/director.jpg" alt="The Write page: the Director with a scene planned as storyboard cards" /><figcaption>The <b>Write</b> page: the film and <b>Start here</b> on the left, the Director in the middle — the text, the steps, Plan and AI chat — and the plan as storyboard cards (one card open to change it).</figcaption></figure>
+        <p>The Director has <b>one box</b> for everything: a few lines about a scene (“A café at night. Emma sits by the window. Tom comes in and walks to her. ‘Sorry I’m late,’ Tom says.”), a whole screenplay, or a script file (<b>Open script file</b>, or drop it on the box). It reads which one it is — <b>Read as</b> <b>One scene</b> or <b>Screenplay</b> (you can switch) — and shows what it read; any language works. Open it on the <b>Write</b> page (where it is the page itself), with <kbd>D</kbd> or <kbd>Ctrl</kbd>+<kbd>K</kbd> → Director window (a window over any page), or from Home (<b>Plan it</b>, <b>From a screenplay</b>). The steps at the top show where you are: <b>Write → Plan → Review → Build</b>. Nothing changes in the scene until you press Build.</p>
+        <ul>
+          <li><b>Plan</b> (no AI needed: the built-in screenplay reader — a description is read as a one-scene screenplay: people, places, time, quoted lines as dialogue, and the camera sentences). <b>Plan with Claude</b> appears when Claude is connected (<b>Stop</b> stops it). <b>AI chat ▾</b> plans it in <b>Claude</b>, <b>ChatGPT</b> or <b>Gemini</b> (see below; the one you used last is marked). <b>Images</b> adds storyboard pictures (sent with your API key; in an AI chat attach them yourself).</li>
+          <li>The plan on the right: one line for the place (<i>Busy intersection · 499 pieces · 7 people · Sun &amp; sky</i>) — <b>Show everything</b> opens the set by kind, the cast and the lighting — then the <b>shots as storyboard cards</b>: a little frame of the size, angle and move, the shot number, where it comes from (<b>Director</b>, <b>Script</b>, <b>Script ( )</b> for a parenthetical, <b>Heading</b> or <b>Edited</b>, with the line), its time in the scene, the shot in a plain sentence (“Medium shot of Emma at eye level — the camera pushes in on a dolly”) and the words of the script it comes from. Click a card to change who it is on, the size, angle, moves (<b>+ then</b> adds a move after it; <i>Held frame</i> = no move) and length; <b>More</b> has the rig, lens and speed. Words the Director did not use are listed in amber (<i>Not used:</i>).</li>
+          <li>If you change the text after planning, a bar says <b>The text changed after this plan was made</b>, the old plan is dimmed and <b>Plan again</b> makes the new one (Build waits until then).</li>
+          <li><b>Build into</b>: <i>This scene</i> (replaces what is in it), <i>Add to this scene</i> or <i>New scene in the film</i> for a scene; <i>New film</i> or <i>Add to this film</i> for a screenplay. When there are spoken lines it asks <b>Spoken dialogue?</b> (give them voices, or keep them silent). <b>Refine</b> the plan in plain words first if you like (“make it golden hour”, “add a close-up of his hands”); with an AI chat, <b>Copy for …</b> beside it sends the current plan with your words. The <b>⋯</b> next to Build has <b>View / edit the plan as JSON</b> and <b>Discard</b>, and says how the plan was made (<i>Planned without AI</i>, <i>Planned by AI</i>, <i>Edited JSON</i>).</li>
+        </ul>
+        <h4 id="scene-card">What I understood — the scene card</h4>
+        <p>After <b>Plan</b> (no AI), the top of the review column shows <b>What I understood</b>: the scene as a card, before anything is built. The place in one line (what kind of place; for a street its length in metres, the lanes, <b>Two-way</b>, <b>Sidewalks</b>; the time of day and the weather), then each thing with how many and where — <i>Buildings 20 · Left</i>, <i>Buildings 20 · Right</i>, <i>Trees 35 · Both</i>, <i>Cars 13 · Moving · Slow</i> — the people and what they do, and the camera lines (<i>Far end of the street → man · 20 s · One take</i>). What the place has anyway (a street’s lamps and trees, a kitchen’s stove) is folded under <b>Also there, as usual</b>.</p>
+        <ul>
+          <li>Change anything: <b>−</b> / <b>+</b> for how many, <b>Left / Right / Both</b> for the side, <b>Moving / Parked</b> and <b>Slow</b> for vehicles, ✕ to take a thing out, the length and lanes of a street, the time, the seconds and <b>One take</b> of a camera line. Each change plans the scene again, and <b>Build</b> makes exactly what the card says — moving cars drive along their lanes.</li>
+          <li><b>+ Add</b> adds a thing: pick one of the Director’s words, or type any word. A thing with no model yet is built as a plain <i>stand-in box</i> of a plausible size, named after it.</li>
+          <li>Words it could not place are shown in amber under the list (<i>Not placed yet</i>) — tap one to add it.</li>
+          <li>Any language: a Persian description is read into the same card (<i>بیست ساختمان در هر طرف</i> → Buildings 20 · Left and 20 · Right).</li>
+          <li>A screenplay gets a card for each scene: open <b>What I understood</b> under the scene in the plan.</li>
+        </ul>
+        <div class="row2">
+          <figure><img src="img/director-chat.jpg" alt="The AI chat menu: Claude, ChatGPT, Gemini" /><figcaption><b>AI chat ▾</b>: the request is copied and that chat opens; paste its answer back.</figcaption></figure>
+          <figure><img src="img/director-stale.jpg" alt="The bar: the text changed after this plan was made" /><figcaption>The text changed after planning: the old plan is dimmed, Build waits for <b>Plan again</b>.</figcaption></figure>
+        </div>
+        <h3>Connecting Claude</h3>
+        <ol class="steps">
+          <li>Click the status pill at the top right of the Director (<i>Connect Claude…</i>).</li>
+          <li>Paste your Anthropic API key (create one in the Claude Console — the link is in the panel) and click <b>Save key</b>. The key is checked, then stored: in the desktop app it is encrypted by the operating system; in the web version it stays in that browser.</li>
+          <li>Choose the model: <b>Opus 5.5</b> (best plans), <b>Sonnet 5.5</b> (balanced) or <b>Haiku 5.5</b> (fastest, lowest cost).</li>
+        </ol>
+        <div class="note"><b>Note.</b> Claude is the only part that needs internet. Usage is billed to your own Anthropic account. When the app runs inside claude.ai, your Claude account is used and no key is needed.</div>
+        <h3>Without an API key: your AI chat (Claude, ChatGPT or Gemini)</h3>
+        <p>Already use Claude, ChatGPT or Gemini? Plan with it directly — no API key, no extra cost:</p>
+        <ol class="steps">
+          <li>Write the prompt and open <b>AI chat ▾</b>, then choose <b>Claude</b>, <b>ChatGPT</b> or <b>Gemini</b>. The full request — format, rules, the asset catalogue and your text — is copied, and that chat opens in your browser.</li>
+          <li>Paste it into a new chat and send it. (The box in the Director has <b>Open …</b> to open that chat again and ✕ to close it.)</li>
+          <li>Copy the whole reply, paste it into the box that opened in the Director (“Paste the answer from ChatGPT here”) and click <b>Read the plan</b>. The reply may have text around the plan, a <code>```json</code> block or plain JSON — it is found either way. Review it and <b>Build scene</b>.</li>
+          <li>To change something, type it in the <i>Refine</i> field and click <b>Copy for …</b>: the current plan is included, so the chat revises it instead of starting over. The app remembers the chat you used last.</li>
+        </ol>
+
+        <div class="note"><b>Tip — where a shot starts.</b> Say it in the prompt (“the camera starts just behind Emma’s shoulder and dollies to Tom”). The plan then gives the shot a starting point (<code>"from": {"behind": "emma"}</code>), so the camera begins over that person’s shoulder instead of wherever the shot size would put it.</div>
+
+        <div class="note"><b>Wild wall.</b> Rooms the Director builds have an open front so you can film them from outside, like a stage. That front is a <i>wild wall</i>: from inside the room it is a normal wall (a close-up looking towards the front sees a wall, not black space); from outside it is see-through and casts no shadow.</div>
+
+        <h3 id="aiframes">AI Frames</h3>
+        <p>Turn any moment of the scene into a finished storyboard frame with AI — your scene stays the reference, it is not just a prompt. Open it on the Deliver page (<b>AI frames</b>) or with <kbd>Ctrl</kbd>+<kbd>K</kbd> (a separate window; nothing else changes). Its top bar has <b>Feedback</b>, the ComfyUI status (<i>ComfyUI not connected</i> until it reaches your server) and <b>Settings</b>.</p>
+        <figure><img src="img/aiframes.jpg" alt="The AI Frames window" /><figcaption>AI Frames: the reference frame (shot camera or current view; Frame · Depth · Regions · Lines), actors’ faces, notes, the model, the ten styles and the frames of this scene.</figcaption></figure>
+        <ul>
+          <li><b>Reference</b>: the active <b>shot camera</b> or the <b>current view</b>, at the playhead. The app renders the frame (flat light by default), an exact <b>depth map</b>, a <b>region map</b> (one colour per object) and <b>line art</b>, and knows who stands where. Refresh after moving the playhead or the view.</li>
+          <li><b>Model</b>: <b>MOSS</b> (MOSS-Image with its colour/depth control), <b>Flux</b> (Flux.1 Depth — composition from the depth map) or <b>Qwen</b> (Qwen Image Edit redraws the frame itself and can take actors' face photos).</li>
+          <li><b>Style</b>: ten looks — pencil sketch, ink &amp; marker, charcoal, cinematic photo, film noir, 3D animated film, anime, comic book, watercolor, concept painting. The thumbnails are previews made from your own frame until you press <b>Make the 10 style samples</b> in Settings (then they are real AI samples, per model).</li>
+          <li><b>Faces</b> (optional): a photo per actor in frame (used by Qwen). <b>Notes</b> (optional): what the frame cannot show. The words that go with the frame are written for you from the scene.</li>
+          <li><b>Variants</b> 1–4, then <b>Generate</b>. Frames stay with the scene; ★ chooses a frame for its shot, and the storyboard PDF option <b>AI frames</b> prints it instead of the 3D render. With <b>make the missing ones</b> (model and style chosen right there) every shot without a ★ frame gets one made during the export, from its shot camera.</li>
+        </ul>
+        <p><b>Settings</b>: the ComfyUI address (your own GPU — free and unlimited — or a rented one such as RunPod). Start ComfyUI with <code>--enable-cors-header</code>. The app reads which nodes and model files the server has, picks the files by name and says exactly what is missing. You can replace a model's workflow with your own (ComfyUI → Workflow → Export (API)) using the tokens <code>{{prompt}}</code>, <code>{{negative}}</code>, <code>{{color}}</code>, <code>{{depth}}</code>, <code>{{regions}}</code>, <code>{{edges}}</code>, <code>{{face1}}</code>, <code>{{face2}}</code>, <code>{{seed}}</code>, <code>{{width}}</code>, <code>{{height}}</code>, <code>{{hold}}</code>. Without ComfyUI the rest of the app works as before.</p>
+        <h3 id="screenplay">Screenplay → Film</h3>
+        <figure><img src="img/screenplay.jpg" alt="Screenplay to film: the script and the film plan" /><figcaption>A screenplay planned on this computer: 3 scenes, 2 locations (one shared set), and the shots of scene 1 as cards.</figcaption></figure>
+        <p>A whole screenplay goes in the same Director box (it is read as a <b>Screenplay</b>); the film menu’s <b>Screenplay → Film…</b> and Home’s <b>From a screenplay</b> open the Director for it. Any language, any format; the result is in English.</p>
+        <p>Or press <b>Open script file</b> (or drop the file on the text box): <b>PDF</b>, Final Draft (<b>.fdx</b>), <b>Fountain</b>, Word (<b>.docx</b>) or plain text. Persian and Arabic PDFs are read right to left. A scanned PDF with no text layer is added as page images (up to 20) for Claude to read — with your API key; on a Claude chat, attach the pages yourself. Check the text before planning.</p>
+        <ol class="steps">
+          <li><b>Plan</b> (no AI: the built-in reader breaks the script down and covers it), <b>Plan with Claude</b> (API key or claude.ai), or <b>AI chat ▾</b> → Claude, ChatGPT or Gemini → paste the answer → <b>Read the plan</b>. You can add <b>storyboard images</b> (<b>Images</b>): they are sent with your API key; in an AI chat, attach them yourself.</li>
+          <li>Check the plan: every scene with its heading, sequence, location, cast and shots. Places used by several scenes are marked <i>shared set</i>.</li>
+          <li>Choose <b>New film</b> or <b>Add to this film</b> and click <b>Build film</b>. Each scene is built in turn: its set, cast, lighting and time of day, <b>timed blocking</b> (people wait, then walk / jog / run to their marks at the given seconds) and shots that start where their moment happens. A place used again reuses the same set (linked: set updates reach every scene).</li>
+        </ol>
+        <div class="tip"><b>Tip.</b> Each scene keeps its own undo: <kbd>Ctrl</kbd>+<kbd>Z</kbd> in a scene undoes its build. Refine any scene afterwards with the Director, or by hand.</div>
+
+                <h3 id="script-format">Writing a screenplay the app reads exactly</h3>
+        <p>The app reads the <b>standard screenplay format</b> (the master-scene format of Final Draft, Fountain, Highland, WriterDuet — and the same in Persian) and breaks the script down like a script supervisor: scenes, places, times, who is in each scene, the dialogue in order and the shots the script asks for. The window shows what it read (<i>Read as a screenplay: … scenes · locations · characters · length</i>) and warns about what is missing. The closer the script follows the standard, the more exact the film:</p>
+        <ul>
+          <li><b>Scene heading</b> on its own line: <code>INT.</code> / <code>EXT.</code> (<code>داخلی</code> / <code>خارجی</code>) — the place — the time (<code>DAY</code>, <code>NIGHT</code>, <code>DAWN</code>, <code>DUSK</code>, <code>MORNING</code>, <code>EVENING</code>, <code>CONTINUOUS</code>, <code>LATER</code>, or a clock time <code>21:30</code>; روز، شب، صبح، عصر، غروب، ادامه). A scene number may come first (<code>12.</code>, <code>۱.</code>, <code>صحنه ۳</code>).</li>
+          <li><b>Write a place that comes back exactly the same</b> every time — it becomes one shared set. A room inside a place goes after a dash: <code>HOUSE - KITCHEN</code>.</li>
+          <li><b>Introduce each character</b> the first time with age (and gender if the name does not say it): <code>EMMA (30s), a tired nurse</code>, <code>جک (مرد، ۴۰ ساله)</code>. The app picks the actor (man, woman, boy, girl, teen, elderly) from it.</li>
+          <li><b>Action</b> in the present tense, what we see: who sits, stands, walks where, talks on the phone.</li>
+          <li><b>Character cue</b> above the dialogue (English: in capitals; Persian: the name alone on its line, or <code>نام:</code>), extensions <code>(V.O.)</code> <code>(O.S.)</code> <code>(CONT'D)</code>; a <b>parenthetical</b> <code>(quietly)</code> under the cue.</li>
+          <li><b>Shot directions</b> only where they matter: <code>CLOSE ON</code>, <code>ANGLE ON</code>, <code>INSERT</code>, <code>POV</code>, <code>WIDE</code> (نمای نزدیک، نمای باز، اینسرت، نقطه دید). <b>Transitions</b> on their own line: <code>CUT TO:</code>, <code>DISSOLVE TO:</code> (قطع به:). Acts or sequences as Fountain sections <code># ACT ONE</code>; notes as <code>[[ … ]]</code>.</li>
+        </ul>
+        <pre>INT. HOSPITAL - NURSES' STATION - NIGHT
+
+EMMA (30s), a tired nurse, sits at the desk. She looks up.
+
+DAVID (60s) shuffles in, holding a paper cup.
+
+                    DAVID
+          (quietly)
+          You're still here.
+
+CLOSE ON the paper cup.
+
+                                        CUT TO:
+
+EXT. HOSPITAL PARKING LOT - CONTINUOUS</pre>
+        <p><b>Build from the script (no AI)</b> builds the whole film straight from what was read: a furnished set per place (kitchen, living room, bedroom, office, café, street, park, beach…), the cast by age and gender, people seated or standing facing whoever they talk to, lighting from the time of day, and dialogue coverage — a master, over-the-shoulder shots for two people, singles for a group, every shot the script asks for — timed to the dialogue. <b>Plan with Claude</b> gets the same breakdown with the script and must follow it scene for scene; the plan is checked against it (missing scenes or people are listed).</p>
+        <h3 id="camera-language">The camera language of a script (and of a brief)</h3>
+        <p>The Director reads the camera as the screenplay writes it — no AI — and makes that camera. It reads shot lines in capitals (<code>CLOSE ON SARAH</code>, <code>ANGLE ON</code>, <code>INSERT</code>, <code>WIDE</code>, <code>ESTABLISHING</code>, <code>AERIAL</code>, <code>TWO SHOT</code>, <code>SARAH'S POV</code>, <code>OVER THE SHOULDER</code>, <code>LOW ANGLE</code>, <code>HIGH ANGLE</code>, <code>DUTCH</code>, <code>OVERHEAD</code>), moves (<code>CAMERA PUSHES IN</code>, <code>PULLS BACK TO A WIDE SHOT</code>, <code>WE PAN TO</code>, <code>TRACKING SHOT</code>, <code>CRANE UP / DOWN</code>, <code>DOLLY BACK</code>, <code>WHIP PAN</code>, <code>ORBIT</code>), rigs (<code>HANDHELD</code>, <code>STEADICAM</code>, <code>GIMBAL</code>, <code>DRONE</code>, <code>SHOULDER RIG</code>), <code>RACK FOCUS TO</code>, <code>SLOW MOTION</code>, and the edit (<code>MONTAGE</code>, <code>SERIES OF SHOTS</code>, <code>FLASHBACK</code> / <code>BACK TO PRESENT</code>, <code>ONE TAKE</code>, <code>FADE IN / OUT</code>, <code>DISSOLVE TO</code>, <code>MATCH CUT</code>, <code>SMASH CUT</code>, <code>BACK TO SCENE</code>). It also reads camera sentences in the action and in parentheticals — <i>“The camera slowly circles her as she reads.”</i>, <i>“(rack focus to Daniel)”</i> — and in a brief typed in plain words: <i>“a boy in the middle of a downtown crossroads, the camera starts high as a drone shot and slowly cranes down to him, then circles him”</i>.</p>
+        <ul>
+          <li>A direction covers the action or lines written under it, <b>as long as they last</b> (a close-up the next paragraph; a move the beats about its subject; a one take everything until the next direction). The action is given time for the move to read.</li>
+          <li>Moves written one after another (<i>cranes down, then circles him</i>) are one continuous shot. When the script does not name the rig, it is chosen by what happens: a chase or tension → handheld, following a walker → steadicam, in a moving car → car mount, a reveal from the air → drone, a calm push → dolly, a held frame → tripod.</li>
+          <li>A screenplay with no camera language is covered by the Director as before.</li>
+        </ul>
+        <h4>Quick reference: the camera words the Director reads</h4>
+        <p>In capitals or not — in a shot line, the action, a parenthetical, a scene heading or a brief. <b>Describe it</b> in the Moves tab reads the same words.</p>
+        <table>
+          <tr><th>Kind</th><th>Words</th><th>Example</th></tr>
+          <tr><td><b>Size</b></td><td class="words"><code>EXTREME CLOSE-UP</code> · <code>ECU</code> · <code>CLOSE-UP</code> · <code>CU</code> · <code>CLOSE ON</code> · <code>TIGHT ON</code> · <code>MEDIUM CLOSE-UP</code> · <code>MCU</code> · <code>MEDIUM SHOT</code> · <code>MS</code> · <code>WAIST SHOT</code> · <code>MEDIUM WIDE</code> · <code>FULL SHOT</code> · <code>COWBOY</code> · <code>WIDE</code> · <code>LONG SHOT</code> · <code>EXTREME WIDE</code> · <code>ESTABLISHING</code> · <code>INSERT</code> · <code>TWO SHOT</code> · <code>GROUP SHOT</code></td><td><code>CLOSE ON the letter.</code> · “until a close-up”</td></tr>
+          <tr><td><b>Angle &amp; height</b></td><td class="words"><code>EYE LEVEL</code> · <code>LOW ANGLE</code> · <code>FROM BELOW</code> · <code>WORM'S EYE</code> · <code>HIGH ANGLE</code> · <code>FROM ABOVE</code> · <code>OVERHEAD</code> · <code>TOP SHOT</code> · <code>BIRD'S EYE</code> · <code>DUTCH</code> · <code>CANTED</code> · <code>GROUND LEVEL</code> · <code>AERIAL</code> · <code>DRONE SHOT</code></td><td><code>LOW ANGLE on David.</code> · <code>AERIAL over the city.</code></td></tr>
+          <tr><td><b>Point of view</b></td><td class="words"><code>SARAH'S POV</code> · <code>POV</code> · <code>THROUGH HER EYES</code> · <code>OVER THE SHOULDER</code> · <code>OTS</code> · <code>REVERSE</code> · <code>ANGLE ON</code> · <code>NEW ANGLE</code></td><td><code>ANNA'S POV — the door.</code></td></tr>
+          <tr><td><b>Moves</b></td><td class="words"><code>PUSH IN</code> · <code>PULL BACK</code> · <code>PULL OUT</code> · <code>DOLLY IN</code> · <code>DOLLY OUT</code> · <code>TRACK LEFT</code> · <code>TRUCK RIGHT</code> · <code>CRAB</code> · <code>SLIDE</code> · <code>PAN LEFT</code> · <code>PAN RIGHT</code> · <code>WHIP PAN</code> · <code>TILT UP</code> · <code>TILT DOWN</code> · <code>CRANE UP</code> · <code>CRANE DOWN</code> · <code>BOOM</code> · <code>JIB</code> · <code>RISES</code> · <code>DESCENDS</code> · <code>PEDESTAL UP</code> · <code>ARC</code> · <code>ORBIT</code> · <code>CIRCLES</code> · <code>360</code> · <code>ZOOM IN</code> · <code>ZOOM OUT</code> · <code>DOLLY ZOOM</code> · <code>VERTIGO</code> · <code>FOLLOW</code> · <code>TRACKING SHOT</code> · <code>LEADS</code> · <code>SIDE FOLLOW</code> · <code>ALONGSIDE</code> · <code>PARALLAX</code> · <code>REVEAL</code> · <code>STATIC</code> · <code>LOCKED OFF</code> · <code>HOLDS</code> · <code>… THEN …</code></td><td><code>SLOW PUSH IN ON SARAH.</code> · “The camera cranes down to him, then circles him.”</td></tr>
+          <tr><td><b>Amount &amp; pace</b></td><td class="words"><code>SLOWLY</code> · <code>GENTLY</code> · <code>FAST</code> · <code>QUICKLY</code> · <code>HALF CIRCLE</code> · <code>FULL CIRCLE</code> · <code>90 DEGREES</code> · <code>3 METERS</code> · <code>10 FEET</code> · <code>FOR 4 SECONDS</code> · <code>UNTIL A CLOSE-UP</code> · <code>LEFT</code> · <code>RIGHT</code> · <code>CLOCKWISE</code></td><td>“orbit around her 180 degrees at 3 meters, low angle”</td></tr>
+          <tr><td><b>Rig</b></td><td class="words"><code>HANDHELD</code> · <code>STEADICAM</code> · <code>GIMBAL</code> · <code>DRONE</code> · <code>ON THE SHOULDER</code> · <code>TRIPOD</code></td><td><code>HANDHELD — she runs for the door.</code></td></tr>
+          <tr><td><b>Lens &amp; focus</b></td><td class="words"><code>35MM</code> · <code>FROM 24MM TO 85MM</code> · <code>TELEPHOTO</code> · <code>LONG LENS</code> · <code>WIDE LENS</code> · <code>FISHEYE</code> · <code>RACK FOCUS</code> · <code>PULL FOCUS</code></td><td><code>(rack focus to Daniel)</code></td></tr>
+          <tr><td><b>Speed</b></td><td class="words"><code>SLOW MOTION</code> · <code>SUPER SLOW MOTION</code> · <code>FAST MOTION</code> · <code>TIME-LAPSE</code></td><td><code>IN SLOW MOTION, the glass falls.</code></td></tr>
+          <tr><td><b>Place in frame</b></td><td class="words"><code>FRAME LEFT</code> · <code>LEFT THIRD</code> · <code>FRAME RIGHT</code> · <code>RIGHT THIRD</code> · <code>UPPER THIRD</code> · <code>CENTERED</code></td><td>“static on David, frame left”</td></tr>
+          <tr><td><b>Edit</b></td><td class="words"><code>MONTAGE</code> · <code>SERIES OF SHOTS</code> · <code>END MONTAGE</code> · <code>FLASHBACK</code> · <code>FLASH FORWARD</code> · <code>BACK TO PRESENT</code> · <code>FADE IN</code> · <code>FADE OUT</code> · <code>FADE TO BLACK</code> · <code>DISSOLVE TO</code> · <code>ONE TAKE</code> · <code>ONER</code> · <code>WITHOUT A CUT</code> · <code>CUT TO</code> · <code>MATCH CUT</code> · <code>SMASH CUT</code> · <code>JUMP CUT</code> · <code>BACK TO SCENE</code> · <code>INTERCUT</code> · <code>SPLIT SCREEN</code></td><td><code>MONTAGE — Anna packs. Anna locks the door. END MONTAGE.</code></td></tr>
+        </table>
+        <ul>
+          <li><b>Speed</b>: slow motion = ½×, super slow motion = ¼×, fast motion / time-lapse = 2×. <b>Lens</b>: telephoto / long lens = 85 mm, wide lens / fisheye = 18 mm.</li>
+          <li><b>Edit</b>: a montage or a series of shots makes each item its own shot (sizes and angles varied); flashback, flash forward, back to present and dissolve make a dissolve; fade in / out makes a dip to black; one take keeps one shot until the next direction; cut to, match, smash and jump cuts are cuts. <code>INTERCUT</code> and <code>SPLIT SCREEN</code> are read and shown, but the two places are not cut together.</li>
+          <li><b>Rig not written</b>: chosen by what happens — a chase or tension → handheld, following a walker → steadicam, someone in a moving car → car mount, a landscape from the air → drone, a crane move → crane, a push or a slide → dolly, a pan or a held frame → tripod.</li>
+          <li>A word the Director does not know is shown in amber and never dropped silently.</li>
+        </ul>
+        <p><b>Places it builds.</b> The Director builds the place the words describe, at real size and low-poly, without AI:</p>
+        <ul>
+          <li><b>Forests</b> of the kind named — pine, birch, bamboo, jungle, winter (on snow), autumn or mixed — as dense or open as written, with a winding dirt path, a stream and a wooden footbridge when named, ferns, logs and rocks.</li>
+          <li><b>Neighbourhoods and streets in a style</b>: a Japanese lane of two-storey wooden houses behind block walls under wired poles (a shop with lanterns, a vending machine), a Persian <i>kooche</i>, an American suburb with lawns and driveways, a European old town, and Chinese, Greek / Mediterranean, Scandinavian, Soviet, Arab and Latin streets. Say the country or city (<i>“a quiet street in Kyoto”</i>, <i>“a kooche in Tehran”</i>) and it is built that way; a shopping lane is all shops.</li>
+          <li><b>Homes on two levels</b> (<i>duplex, loft, mezzanine, two-storey apartment</i>): a double-height room, stairs up to a gallery with bedroom doors, an open kitchen with an island.</li>
+          <li><b>Rooms of many kinds</b>: besides living rooms, kitchens, offices, cafés, bars, hospitals, classrooms…, also a gym, library, church, mosque, cinema, theatre, nightclub, museum, supermarket, prison cell, barbershop, laboratory, courtroom, recording studio, server room, garage, laundromat, restrooms and bathroom. A style or a material colours the walls and floor (<i>a Japanese room with tatami</i>, <i>exposed brick walls</i>, <i>a polished concrete floor</i>).</li>
+          <li><b>Any building</b> from its words: <i>“a three-storey yellow house with a flat roof and balconies”</i>, <i>“a red wooden barn”</i>, <i>“a domed mosque”</i>, <i>“a pagoda”</i>, <i>“a glass office tower”</i> — floors, roof, colour, windows, balconies and shopfront as said.</li>
+          <li><b>Things the library has no model of</b> are built from simple parts: an altar, a judge’s bench, a DJ booth, a barber chair, a market stall, a hot-dog stand, a well, a tent, a water tower… Anything still unknown becomes a named stand-in box of a plausible size.</li>
+          <li><b>A house from its floor plan</b>: open an AutoCAD drawing (<code>.dxf</code>, <i>Save As → DXF</i> in AutoCAD) with <b>Open script file</b>. Walls are read with their thickness (two parallel lines, or single lines), doors from their swing arcs or door blocks, windows from the window layer, room names from the texts; the house is built with its doors and windows and each room is furnished by its name (bed and wardrobe in a bedroom, sofa and TV in a living room, counters in a kitchen, bath and toilet in a bathroom), and the Stage opens on it.</li>
+          <li><b>With Claude</b> (your API key), you can also attach <b>Images</b>: a <b>photo</b> of a street, a building or a room is rebuilt in low-poly (storeys, roof, colours, layout), and a <b>floor-plan image or PDF</b> is read into walls, doors, windows and rooms like a DXF. Claude can also build any building or object it needs from parts.</li>
+        </ul>
+        <p><b>Director’s reading.</b> After planning, the preview lists every shot: the screenplay line it shows and what was understood — subject, size, angle, moves, rig, lens, length, speed — each one editable. Words that were not understood are shown in <span style="color:#d9a34a">amber</span>, never dropped. Edit anything, then Build. The reading stays on each built shot: select the shot (nothing else selected) and the Inspector shows <b>Director’s reading</b>; change any of it and the shot’s camera is made again (one <kbd>Ctrl</kbd>+<kbd>Z</kbd>).</p>
+        <figure><img src="img/reading-panel.jpg" alt="Director’s reading in the Inspector for a built shot" /><figcaption>A built shot keeps its reading: select the shot and the Inspector shows <b>Director’s reading</b> — the script line (here <i>Script · line 11</i>), who, size, angle, move, length; <b>More</b> has rig, lens and speed.</figcaption></figure>
+
+
+        <h2 id="phone">Phone camera</h2>
+        <div class="row2">
+          <figure><img src="img/phone-dialog.jpg" alt="Phone dialog with QR code" /></figure>
+          <figure class="phone"><img src="img/phone-page.jpg" alt="Phone controller page" /></figure>
+        </div>
+        <p>Hold your phone like a camera: turn it, and the shot camera turns with it. Works with the <b>desktop app</b>, phone and computer on the <b>same Wi-Fi</b> — no internet, no account, no app to install on the phone.</p>
+        <ol class="steps">
+          <li>Click <b>Phone</b> in the tool rail (or <b>Phone</b> in the Moves tab’s Live take). A green dot on the rail’s Phone means a phone is connected (red while it records). A QR code appears (if your computer has several networks, pick the one your phone uses).</li>
+          <li>Scan it with the phone camera and open the link.</li>
+          <li>The first time, the browser warns about the certificate — tap <b>Advanced → Proceed</b>. It is your computer’s own private certificate; the connection is encrypted.</li>
+          <li>Tap <b>Start camera control</b> (on iPhone, allow <i>Motion &amp; Orientation</i>). Turn the phone: the camera follows, relative to its current framing.</li>
+        </ol>
+        <table>
+          <tr><th>On the phone</th><th>What it does</th></tr>
+          <tr><td><b>REC / STOP</b></td><td>Plays the shot from the start and records your move; when the shot ends (or on STOP) the take becomes camera keyframes (<kbd>Ctrl</kbd>+<kbd>Z</kbd> undoes it).</td></tr>
+          <tr><td><b>Recenter</b></td><td>Back to the starting direction with a level horizon.</td></tr>
+          <tr><td><b>Hold</b></td><td>Lets go of the camera so you can reposition yourself; tap again to pick it up without a jump.</td></tr>
+          <tr><td><b>Lens buttons</b></td><td>14 · 18 · 24 · 35 · 50 · 85 · 135 mm.</td></tr>
+          <tr><td><b>Move pad · Up slider</b></td><td>Dolly / truck the camera on the floor; pedestal up / down.</td></tr>
+        </table>
+        <div class="tip"><b>Tip.</b> On Windows, allow ShotTitan through the firewall on <i>private</i> networks when asked. The phone page keeps the screen awake while it is open.</div>
+
+        <h2 id="animatic">Exporting an animatic</h2>
+        <figure><img src="img/animatic.jpg" alt="The Export animatic window over the Deliver page" /><figcaption>Deliver → <b>Animatic video</b>: resolution, frame rate, burn-ins, this scene or the whole film, the shots.</figcaption></figure>
+        <p>The <b>Deliver</b> page → <b>Animatic video</b>; the project menu → <b>Export animatic (video)…</b>, the film menu → <b>Export film animatic…</b> and <kbd>Ctrl</kbd>+<kbd>E</kbd> open the same window. Choose 720p, 1080p or 4K, 24/25/30 fps, <b>What</b> (this scene, the whole film or a sequence), which shots, and <b>Burn-ins</b> on or off (shot, camera and lens, timecodes and project name on the picture). Every shot is rendered through its own camera, one after another, letterboxed to its aspect ratio, with its sound and transitions. The result is an <b>MP4 (H.264)</b> file — or WebM where H.264 is unavailable. Rendering is frame-exact, so even a slow computer produces a perfectly timed video.</p>
+
+        <h2 id="storyboard">Storyboard (PDF)</h2>
+        <figure><img src="img/storyboard.jpg" alt="The top of a storyboard page with three shots" /><figcaption>The top of a storyboard page: each shot through its own camera with size, angle, lens, move, action and notes; <i>END</i> is the last frame of a shot that moves.</figcaption></figure>
+        <p>Deliver → <b>Storyboard PDF</b>, the project menu → <b>Export storyboard (PDF)…</b> (<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>E</kbd>), or for the whole film the film menu → <b>Film storyboard (PDF)…</b> or the storyboard button of the film timeline. Every shot becomes a panel rendered through its own camera, numbered <i>scene.shot</i>, with its length, shot size, angle, lens, camera move, who is in frame and what they do, and your shot notes (Persian and other scripts print correctly). Shots where the camera or an actor moves get their last frame as a small inset.</p>
+        <ul>
+          <li><b>What</b>: this scene, the whole film or one sequence. Each scene starts on a new page.</li>
+          <li><b>Panels per page</b>: 1, 2, 3 (a shot list: image and text side by side), 4 or 6 · A4 or Letter · landscape or portrait.</li>
+          <li><b>Show</b>: camera &amp; action, notes, end frame.</li>
+        </ul>
+
+        <h2 id="blender">Send to Blender (.glb)</h2>
+        <p>Build the scene quickly here, then finish it in Blender (lighting, materials, the final render). Deliver → <b>Blender (.glb)</b> (or <kbd>Ctrl</kbd>+<kbd>K</kbd> → <i>Send to Blender</i>) writes the open scene as one <b>glTF binary (.glb)</b> file, plus a small <b>setup script (.py)</b> with the same name.</p>
+        <ul>
+          <li><b>Shots</b>: all shots, or only the shot you are on. The shots are laid one after another like the edit (cuts only), from frame 1. Each shot gets its <b>own camera</b>, named like the app's (<i>Cam A · Shot 01</i>), with its move, its lens and zooms.</li>
+          <li><b>Characters</b>: the people, rigged, with every walk, action and pose baked in (switch off for a set without people).</li>
+          <li><b>Animation</b>: every frame, or every 2nd frame (a smaller file; Blender fills the frames in between).</li>
+          <li><b>Setup script</b>: saved next to the .glb.</li>
+        </ul>
+        <p><b>In Blender, the easy way</b>: keep the two files together, open the <b>Scripting</b> workspace → <b>Open</b> → the <i>…_blender_setup.py</i> → <b>Run Script</b>. It imports the .glb and sets the frame rate, the frame range and the render size, gives every camera ShotTitan's real lens and sensor, puts a <b>marker at each shot</b> that switches to its camera (play the timeline and the film cuts like the edit), turns soft boxes back into area lights and builds the world (the background colour and the sky light). <b>Without the script</b>: set the scene's frame rate first (Output properties), then <b>File → Import → glTF 2.0 (.glb/.gltf)</b> with the default options; the cameras, models and animation come in, but there are no markers (pick the camera yourself) and the lenses show a different mm number for the same picture.</p>
+        <p><b>What comes along</b>: every model (library models, imported models, products) with its colours, at full detail whatever the picture quality; characters and vehicles with their animation; lights (sun, spot, point; soft boxes as area lights with the script) with their colour, strength and cone, and their flicker or changes from shot to shot; the ground; one camera per shot, framing exactly like ShotTitan.</p>
+        <div class="note"><b>What does not come along</b>: fog and the sky's soft light without the script; the clay look (Blender gets the models' own colours); depth of field and rack focus; dialogue and music; transitions and gaps (cuts only); speed changes are baked (a slow-motion shot simply lasts longer); per-shot changes to the sky or background (the first shot's are used); several scenes at once (one scene per file). Animated light levels and area lights need the script. Blender's materials are a simple first version: worth refining for the final render.</div>
+
+        <h2 id="productad">Product Ad studio</h2>
+        <p>Switch the top bar from <b>Film</b> to <b>Product Ad</b> (or Home → <b>Product ad</b>) for product commercials. <b>60 products</b> in 10 categories (fragrance, makeup, personal care, drinks, food, tech, watches &amp; jewelry, fashion, home, sport &amp; tools) — <b>Products</b> has search and category filters; each has size, width and height and a material per part. The perfume bottle is the detailed one (cap, label, part animations). Any imported model can also be used as a product (<b>Products → Use selected object as product</b>).</p>
+        <ol class="steps">
+          <li><b>Products → New product ad</b>: a new project with a studio stage, the bottle, a hero camera and luxury lighting.</li>
+          <li><b>Templates</b>: pick a length (6, 10, 15 or 30 s) and a frame, then <b>Build</b>. You get real, editable shots — each with its camera move, product animation and text. One undo step.</li>
+          <li><b>Music edit</b> — the ad cut to a song. <b>Add music…</b> (MP3, WAV, M4A, OGG, FLAC): it is analysed for its <b>tempo (BPM), beats, bars, sections</b> (intro, build-up, drop, main, break, outro), <b>the drop</b> and <b>the final hit</b>, all drawn on its waveform. <b>Cut and fit the music</b>: drag the start / end handles (they snap to bar lines), pick a <b>length</b> (6–60 s or any) — whole bars are cut out on phrase lines (the start, the drop and the song’s own ending are kept) or a phrase of the loudest part is repeated to make it longer — with <i>Keep the song’s own ending</i>, fades, volume and <b>Listen</b>. <b>Cut to the music</b>: the music chooses the style (or you do), the moves and how many (or use your own moves, in order): cuts land on the beat and on bar lines, quiet parts get long gliding shots, loud parts short punchy ones, the build-up cuts faster and faster into the drop, the drop opens on a punch-in exactly on the beat, and <b>the last shot is always the packshot</b>, landing on the final hit. Every cut has a seed too: <b>New version</b>, a typed seed, locked shots, Back / Forward and <b>Keep</b> work as in Auto edit — quiet parts always glide and the drop always opens on a punch-in; <b>3 versions</b> shows three new versions. <b>Shots · edit by hand</b>: every camera move is one shot — move it earlier / later, swap its move, make it a beat longer or shorter or type its length, duplicate or delete it; the music plays on through the edit; then <b>Re-cut to the music</b> puts every cut back on the beat and fits the edit to the music. The packshot always stays last (even when dragged).</li>
+          <li><b>Auto edit</b>: pick camera moves (any number, in order — or none and the style picks), a length and a style (luxury, energetic, tech, minimal), then <b>Build the edit</b>: the whole ad is cut into shots. Options: one continuous take, cut on the music’s beat (with music). Every edit ends on a packshot — always the last shot. <b>Endless versions</b>: every edit has a <b>seed</b> (a number) — <b>New version</b> (dice) gives a new combination of cameras, order, shot lengths and cut points with the same length and the same rules; the same seed always gives the same edit, so <b>type a seed</b> to get that exact version back (or copy it). In the plan preview, <b>lock</b> a shot (pin): new versions keep it as it is, in its place, and change only the rest. <b>Back / Forward</b> and <i>This session</i> (a tiny strip per version) walk through the versions you made; <b>Keep</b> saves a version (name + seed) with the ad to show or build again later; the version you built is stored with the ad, so reopening shows it. <b>3 versions</b> shows three new versions side by side. With your own moves, <i>Keep my order</i> keeps them in order (versions change lengths, angles and cuts). <b>9:16 / 16:9 / 1:1 / 4:5 copy</b> makes the same ad in another frame as a new scene. <b>Plan with an AI chat (free)</b>: describe the ad, click <b>Claude</b>, <b>ChatGPT</b> or <b>Gemini</b> (the request is copied and that chat opens), paste the answer and <b>Build from the answer</b> (or <b>Ask Claude now (API key)</b>). Between shots: <i>as the style likes</i>, cuts, <b>match cuts</b> (the next shot starts at the angle the last one ended on, a size closer or wider) or <b>whip pans</b>. The edit follows the rules of commercial cutting: the shot size changes at every cut (wide, medium, close, macro) or the angle by 30° or more — no jump cuts — one screen direction, the camera keeps moving through the cuts and only the last shot settles, orbits keep a calm pace for the shot length, medium shots sit on the thirds, and when no moves are picked the style tells a story (tease, reveal, hero, details, energy, packshot).</li>
+          <li><b>Product</b> tab: shape, size, cap, liquid level, label; a material per part (glass, gold, chrome…); upload label artwork and a cap logo; save it to <b>My Library</b>.</li>
+          <li><b>Animate</b>: 30 product animations for this product (the thumbnails show the actual motion). Click to apply and preview. Adjust start, duration, speed, intensity, easing, direction, loop, and blend a continuous float on top. Presets that do not fit (e.g. two-product moves with one product) are flagged before they are applied.</li>
+          <li><b>Camera</b>: 150 moves in 12 categories — <b>Hero</b> (still or barely moving frames), <b>Reveal</b> (the product appears from behind, from above, from the floor or from behind an edge), <b>Orbit &amp; arc</b> (arcs, circles, helixes, pendulum swings, infinity loops, match-spin), <b>Push, pull &amp; slide</b>, <b>Rise &amp; fall</b> (cranes, jibs, lifts, drops), <b>Top-down</b>, <b>Pan, tilt &amp; whip</b>, <b>Macro</b> (close details, surface glides), <b>Lens &amp; focus</b> (zooms, dolly zooms, long and wide lenses), <b>Dynamic</b> (whips, beats, crash pushes, speed ramps), <b>Calm &amp; luxury</b> and <b>Combined</b> (push + orbit + rise and more) — framed from the product’s size (a perfume, a shoe or a car) and keeping clear of it; hover a card to see the move. Each move has its own <b>speed curve</b>, how it spends its time: <i>linear</i> (one speed), <i>soft</i> (eases in and out), <i>speed ramp</i> (slow · fast burst · slow), <i>reverse ramp</i> (fast · slow · fast), <i>whip &amp; settle</i>, <i>overshoot &amp; settle</i> (a touch past, then back), <i>hold, then go</i>, <i>go, then hold</i>, <i>beat pulse</i> (four surges), <i>slow-mo middle</i>, <i>accelerate out</i> and <i>decelerate in</i>. Some moves go and come back (boomerang orbit, push in &amp; back, crane up &amp; back) or settle like a pendulum. When the shot already has a move you choose: <b>Add after</b> (the moves play one after another — the shot gets longer), <b>Replace</b>, or <b>Combine</b> (both at once, e.g. orbit + push-in). Every move in the list is editable: length, speed curve (incl. speed ramp), lens, amount, distance, height, aperture, direction, and for the 2nd+ move <i>Continue</i> (carry on from where the camera is) or <i>Own framing</i>; reorder or remove moves. The keys on the timeline are rebuilt each time. <b>Angle</b> turns the whole move round the product and <b>In frame</b> puts the product on the left or right third. Each product starts from its best side (a watch or a shoe from three-quarters, a teapot in profile). The moves are a grid of equal cards that fits the panel: each shows the path seen from above (dot = start, arrow = end; a small bar on the side when the camera rises or lowers, a view wedge for zooms and pans), a small <b>speed graph</b> of the move's timing, its name, lens and a ☆. Chips on top: <b>All</b>, <b>Favorites</b> (the ☆ on a card), <b>Recent</b> (the moves you last used) and every group, each with its count; the <b>search</b> box finds a move by its name, description or group. Hover a card (or move to it with the arrow keys) and the camera travels its path at its own timing; click or <kbd>Enter</kbd> applies it.</li>
+          <li><b>Light</b> / <b>Lighting</b>: 16 studio looks of real lights; backdrop, floor (matte, gloss, mirror), reflections, your own HDRI.</li>
+          <li><b>Brand</b>: brand name, colours, font, logo; add headline, price, call to action… with entrance / exit animations. They show over the camera frame (<kbd>C</kbd>) with safe areas and are burned into exports.</li>
+          <li><b>Effects</b>: light sweep, particles, glow, background colour change, shadow reveal, vignette, condensation.</li>
+          <li><b>Export</b>: commercial video, storyboard PDF, AI prompts &amp; frames, shot list CSV, ad JSON, products GLB, frames up to 4K, transparent PNG, PNG sequence.</li>
+        </ol>
+        <figure><img src="img/music-edit.jpg" alt="Music edit" /><figcaption>Music edit: the song with its sections, drop and final hit, fitted to 10 s on bar lines; the edit cut to it, every shot one camera move.</figcaption></figure>
+        <div class="note"><b>Not yet:</b> rendered depth of field, motion trails, a shared online library (share presets as pack files from <b>Library</b>).</div>
+
+        <h2 id="musicvideo">Music Video studio</h2>
+        <p>Home → <b>Music video</b> (or <b>Music Video</b> in the top bar) makes a music video from your song — <b>camera and places only</b>. The performers stand still on their marks (no dancing, no lip-sync; motion clips come later) and the light is <b>flat and even</b>: the picture reads by shape and value.</p>
+        <ol class="steps">
+          <li><b>Load a song</b> (right panel; MP3, WAV, M4A, OGG, FLAC). It is analysed (tempo, beats, bars) and cut into <b>sections</b> over the whole song — intro, verse, pre-chorus, chorus (a drop in EDM, house and trap), bridge, break, outro — the coloured blocks of the <b>Song</b> strip at the bottom, over its waveform.</li>
+          <li><b>The idea</b>: describe the video in a few lines (“the chorus on a rooftop with fast cuts, the verses in one take, vertical for Reels”) and press <b>Read it</b> — read here, without AI: the genre, the places, one take or fast cuts, the frame, how many performers, and what you say about one part of the song. <b>With Claude</b> asks Claude (on claude.ai, or with your API key — the same as the Director); <b>Chat</b> copies the request for any AI chat and takes its answer back. What was understood shows as chips.</li>
+          <li><b>Genre</b>: it changes the video, not just a label — the pace of the edit, the moves, the lenses, the shake. <b>Frame</b>: 16:9, 9:16, 1:1 or Scope.</li>
+          <li><b>Locations</b>: the gallery of ready places (filter by genre). <b>Look</b> builds a place and shows it through its camera. Click a section (on the strip or in the list) and press <b>Use</b> on a card to shoot that section there — or drag the card onto the section. Each section has its <b>camera</b>: <i>One take</i> (one long, fluid move through the place), <i>Cuts</i> (shots cut on the beat) or <i>Mixed</i>; you can pin moves to it.</li>
+          <li><b>Performers</b>: the lead’s figure, and how many people (Solo … Band) stand on the place’s marks.</li>
+          <li><b>Make the video</b>: an auto edit over the <b>whole song</b>. Each place is built once, side by side; every shot is a camera on one of them, on the song’s clock. One undo step. <b>New version</b> makes another edit of the same song. <b>Play</b> — or click anywhere on the song strip to put the playhead there and press <b>Play from here</b> (a double-click plays at once).</li>
+          <li><b>Fly</b>: fly the shot camera yourself with the song running — the Live take opens, set to start from the playhead.</li>
+        </ol>
+
+        <h2 id="aiexport">AI prompt &amp; frames</h2>
+        <figure><img src="img/aiexport.jpg" alt="The AI prompt and frames window" /><figcaption>AI prompt &amp; frames: the shots, the first and last frame, what was read from the shot, the presets and the prompt.</figcaption></figure>
+        <p>Turn a previs shot into the inputs an AI video generator needs: a clean <b>first frame</b> and <b>last frame</b> through the shot camera, and a <b>prompt in English</b> written from what is really in your scene. Click <b>AI video prompts</b> on the Deliver page (or <kbd>Shift</kbd>+<kbd>A</kbd>).</p>
+        <ul>
+          <li><b>What it reads from the shot</b>: shot size (from how much of the main person the frame shows), camera angle and height, focal length, the camera move (dolly, truck, pan, tilt, crane, arc, zoom, handheld) and its speed, who is in frame, where, which way they face, what they do and where they walk, over-the-shoulder framing, rack focus, the lights and time of day, and your shot notes. Nothing is invented.</li>
+          <li><b>Presets</b>: Text to video, Image to video, Seedance, Kling, Veo and Runway. They change the order and emphasis (Runway: short, motion only, no negative prompt). Image-to-video presets describe only what moves — attach the exported first frame.</li>
+          <li><b>Style</b>: your own words (“cinematic, 35mm film, moody”), kept separate from the scene facts.</li>
+          <li>Edit the prompt freely (<i>regenerate</i> brings back the generated one), or <b>Edit template</b> to rewrite a preset with placeholders such as <code>{{shot}}</code>, <code>{{camera}}</code>, <code>{{subjects}}</code>, <code>{{lighting}}</code>.</li>
+          <li><b>Copy prompt</b>, or save it as <b>TXT</b> or structured <b>JSON</b>. <b>Save</b> under each frame renders it at 1280–3840 px, PNG or JPEG, optionally with thirds guides.</li>
+          <li><b>Export … shots (ZIP)</b>: one folder per shot (first and last frame, <code>prompt.txt</code>, <code>shot.json</code>), plus <code>all-prompts.txt</code>, <code>shots.json</code> and a contact sheet.</li>
+        </ul>
+        <p><b>AI Frames in the background.</b> While AI Frames are being generated you can close the window and keep working: a small pill at the bottom right shows the progress — click it to open the window again, or stop it there. A message says when the images are ready.</p>
+        <div class="tip"><b>Tip.</b> Generators work best with clips of 5–10 seconds. For longer shots, split them, or use the first and last frames as start/end images where the generator supports it.</div>
+
+        <h2 id="projects">Projects &amp; files</h2>
+        <ul>
+          <li>Work is <b>saved automatically</b> (the indicator next to the project name; <kbd>Ctrl</kbd>+<kbd>S</kbd> saves at once). The logo / house button at the left of the top bar (<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>H</kbd>) goes to <b>Home</b> with all your films; <kbd>Esc</kbd> returns. <kbd>Ctrl</kbd>+<kbd>O</kbd> opens the list of projects. The project menu (the scene name in the top bar) has <b>New project</b>, <b>Open project…</b>, <b>Rename…</b>, <b>Save a copy</b>, <b>Open file (.previs.json)…</b>, <b>Save to file…</b>, <b>Copy project JSON</b>, <b>Export animatic (video)…</b> and <b>Export storyboard (PDF)…</b>.</li>
+          <li><b>Save to file…</b> writes a <code>.previs.json</code> file (in the desktop app with the normal Save dialog). <b>Open file…</b> loads one. Drag a project file onto the window to open it.</li>
+          <li>The same file comes from Deliver → <b>Project file</b> or the rail → More → <b>Export the project file</b>; More → <b>Save now</b> saves at once.</li>
+          <li>Undo / redo everything with <kbd>Ctrl</kbd>+<kbd>Z</kbd> / <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Z</kbd>. The <b>History</b> button beside them lists every change with its time: click one to go back to right after it (or forward again).</li>
+        </ul>
+
+        <h2 id="theme">Light or dark, and feedback</h2>
+        <p>The app is <b>dark</b> by default. Rail → <b>More</b> → <b>Theme</b> switches to <b>Light</b> or <b>Auto</b> (follows your system); <kbd>Ctrl</kbd>+<kbd>K</kbd> “theme” and the moon / sun on Home do the same. The choice is kept on this computer. The 3D picture is the same in both.</p>
+        <p><b>Send feedback</b> (the <b>Feedback</b> button in the top bar and on Home, Help → Send feedback, rail → More, or <kbd>Ctrl</kbd>+<kbd>K</kbd>): choose <b>Bug</b>, <b>Idea</b> or <b>Question</b>, write it in any language, and keep <b>Attach a picture of the current view</b> ticked if a picture helps. A line shows what is sent with it: the app version, desktop or web, your system and browser, the page, and how many scenes and shots — never the project itself. Then <b>Send on Telegram</b> (the report is copied, the chat opens: paste it and attach the picture from your Downloads folder) or <b>Send by email</b> (your mail program opens with the subject and the report; attach the picture from Downloads).</p>
+        <p>The <b>Feedback</b> button is on every page, on Home and in the AI Frames window. In the desktop app the picture goes straight into your Downloads folder (<code>shottitan-feedback-….png</code>) and the e-mail opens in your mail program. The app sends nothing by itself: you send the message.</p>
+        <div class="row2">
+          <figure><img src="img/feedback.jpg" alt="The Send feedback window" /><figcaption><b>Send feedback</b>: Bug · Idea · Question, your words, the picture of the view and the line of what goes with it.</figcaption></figure>
+          <figure><img src="img/theme-light.jpg" alt="The Stage page in the light theme" /><figcaption>The light theme (rail → More → Theme → <b>Light</b>).</figcaption></figure>
+        </div>
+
+        <h2 id="assistant">The assistant</h2>
+        <p>The round button at the side opens a chat that <b>does the work in the app for you</b> and shows where things are. It runs on this computer with <b>no AI and no internet</b>: nothing you write is sent anywhere. Write (or tap the mic and speak) in <b>English or Persian</b>; each thing it does is an undo step.</p>
+        <ul>
+          <li><b>A scene, just described</b>: “A city park with trees and a fountain. A woman sits on a bench.”, “rooftop at night, city lights”, “I want a kitchen” — whatever the Director reads as a place, the assistant builds (it uses the Director’s own reader).</li>
+          <li><b>The camera</b>: a move (“orbit around her slowly”), a framing (“close-up of her from a low angle”, “wide shot”, “from the left”, “85 mm”), a flight (“fly toward her, circle her once, then rise high. 8 seconds”) — several moves said in a row are flown as one flight. The shot’s length: “make the shot 6 seconds”.</li>
+          <li><b>People</b>: “make her walk to the fountain”, “he runs to the car”, “she waves”, “the man sits” — a walk goes round furniture; the actions are the ones in the Inspector under Animation.</li>
+          <li><b>The scene itself</b>: “make it night”, “sunset”, “open the door”, “close all the windows”, “add two chairs next to the table”, “add a red car”. <b>Say where</b>: “add a car in front of the camera” (it lands in the middle of the shot), “a tree next to the building”, “two chairs behind the actor”, “a lamp on the table”, «جلوی دوربین یه ماشین بذار». <b>Vehicles in a scene with streets go in the lanes and drive</b> — “add 10 cars”, “traffic”, «ماشین توش باشه» — both ways, stopping at the lights of a junction; “parked cars” stand at the kerb, “cars waiting at the lights” at the stop line. “Make it ten” / «ده تاش کن», “more”, “fewer” change how many of what was just added.</li>
+          <li><b>It looks at your scene</b>: “what do you see?”, “what is wrong?”, “fix it”, “make it better”. It scans every shot frame by frame with the app’s own checks — the subject out of frame, something in front of the lens, the camera inside a wall, a head cut, a body standing inside furniture — tells you what it found, mends what it can (frames the shot again from a clear side, steps a person clear) and <b>looks again to see that it worked</b>. “Make it better” also gives still shots a gentle move and a one-shot scene a close-up.</li>
+          <li><b>In the Product Ad studio</b> the same words pick the studio’s own cameras: “slow orbit around the product”, “top-down spin”, “full 360 orbit, then a macro push in” (the second comes after the first), “crane up while orbiting” (both at once); also “make it float”, “dark moody lighting”, “throw lemons at it”.</li>
+          <li><b>In the Music Video studio</b> the camera is chosen for a section of the song: “the chorus in fast cuts”, “every section as one take”, “a fast orbit in the chorus”, “an FPV dive in the intro”, then “make the video”; “fly it by hand” opens the hand-flying panel.</li>
+          <li><b>Questions</b>: “how do I…”, “where is…”, “what is…” — it shows the place on screen, or reads you the paragraph of this manual that answers (“open the manual” opens it there).</li>
+        </ul>
+        <p>What it cannot do: free conversation, or anything the app has no tool for. When it does not understand, it says so and offers what is nearest.</p>
+
+        <h2 id="shortcuts">Keyboard shortcuts</h2>
+        <p>On macOS use <kbd>⌘</kbd> where <kbd>Ctrl</kbd> is written.</p>
+        <table>
+          <tr><th>Keys</th><th>Action</th></tr>
+          <tr><td><kbd>Q</kbd> <kbd>W</kbd> <kbd>E</kbd> <kbd>R</kbd></td><td>Select · move · rotate · scale</td></tr>
+          <tr><td><kbd>X</kbd> · <kbd>S</kbd> · <kbd>G</kbd></td><td>World/local axes · snapping · grid</td></tr>
+          <tr><td><kbd>U</kbd></td><td>Flat light: every scene light, the sun / moon and shadows off, an even neutral light — see the shot without its lighting (view only; press again to restore)</td></tr>
+          <tr><td><kbd>F</kbd> · <kbd>End</kbd></td><td>Frame selection · drop onto the surface below</td></tr>
+          <tr><td><kbd>H</kbd> · <kbd>Alt</kbd>+<kbd>H</kbd></td><td>Hide selection · show all</td></tr>
+          <tr><td><kbd>Ctrl</kbd>+<kbd>D</kbd> · <kbd>Delete</kbd></td><td>Duplicate · delete</td></tr>
+          <tr><td><kbd>Ctrl</kbd>+<kbd>G</kbd> · <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>G</kbd> · <kbd>Ctrl</kbd>+<kbd>A</kbd></td><td>Group · ungroup · select all</td></tr>
+          <tr><td><kbd>Ctrl</kbd>+<kbd>Z</kbd> · <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Z</kbd> / <kbd>Ctrl</kbd>+<kbd>Y</kbd></td><td>Undo · redo</td></tr>
+          <tr><td><kbd>C</kbd> · <kbd>Shift</kbd>+<kbd>C</kbd> · <kbd>P</kbd></td><td>Camera view · new camera from view · pilot mode</td></tr>
+          <tr><td><kbd>[</kbd> <kbd>]</kbd></td><td>Previous / next camera</td></tr>
+          <tr><td><kbd>N</kbd> · <kbd>1</kbd>–<kbd>9</kbd> · <kbd>0</kbd></td><td>New shot · go to shot · base scene</td></tr>
+          <tr><td><kbd>Space</kbd> · <kbd>Home</kbd></td><td>Play / pause · go to start</td></tr>
+          <tr><td><kbd>K</kbd> · <kbd>Shift</kbd>+<kbd>K</kbd></td><td>Add key (selected objects, else the camera) · Auto Key</td></tr>
+          <tr><td><kbd>←</kbd> <kbd>→</kbd> · <kbd>Shift</kbd>+<kbd>←</kbd> <kbd>→</kbd></td><td>Previous / next frame · previous / next key</td></tr>
+          <tr><td><kbd>D</kbd> · <kbd>Shift</kbd>+<kbd>D</kbd></td><td>Director · Draw Path</td></tr>
+          <tr><td><kbd>Ctrl</kbd>+<kbd>K</kbd> · <kbd>Alt</kbd>+<kbd>1</kbd>…<kbd>5</kbd></td><td>Search anything · Write, Stage, Camera, Edit, Deliver</td></tr>
+          <tr><td><kbd>Shift</kbd>+<kbd>F</kbd></td><td>Film timeline</td></tr>
+          <tr><td><kbd>Shift</kbd>+<kbd>A</kbd></td><td>AI prompt &amp; frames</td></tr>
+          <tr><td><kbd>L</kbd> · <kbd>Shift</kbd>+<kbd>L</kbd></td><td>Lighting tab · add a spot light</td></tr>
+          <tr><td><kbd>Ctrl</kbd>+<kbd>S</kbd> · <kbd>Ctrl</kbd>+<kbd>O</kbd> · <kbd>Ctrl</kbd>+<kbd>E</kbd></td><td>Save · projects · export animatic</td></tr>
+          <tr><td><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>E</kbd></td><td>Storyboard (PDF)</td></tr>
+          <tr><td><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>H</kbd></td><td>Home (all films)</td></tr>
+          <tr><td><kbd>Ctrl</kbd>+<kbd>C</kbd> / <kbd>V</kbd> (keys timeline)</td><td>Copy / paste camera keys</td></tr>
+          <tr><td><kbd>Esc</kbd> (on Home)</td><td>Back to the open film</td></tr>
+          <tr><td><kbd>Space</kbd> · <kbd>Esc</kbd> (live take)</td><td>Roll now / stop and keep · throw the take away — every live-take key: <a href="#livetake">Live take</a></td></tr>
+          <tr><td>Edit page</td><td>Its own keys (J K L, A T B, Q W E…): <a href="#edit">Editing</a></td></tr>
+          <tr><td><kbd>Enter</kbd> · <kbd>Esc</kbd></td><td>Apply / cancel a drawn path · clear selection</td></tr>
+        </table>
+
+        <h2 id="trouble">Troubleshooting</h2>
+        <table>
+          <tr><th>Problem</th><th>Try this</th></tr>
+          <tr><td>The phone page does not open</td><td>Phone and computer must be on the same Wi-Fi (not a guest network). Choose the right address under the QR code. On Windows allow the app on private networks in the firewall.</td></tr>
+          <tr><td>The phone connects but the camera does not move</td><td>Tap <b>Start camera control</b>. On iPhone: Settings → Safari → <i>Motion &amp; Orientation Access</i>. Make sure a shot is active in the app.</td></tr>
+          <tr><td>“Connect Claude” says the key is not accepted</td><td>Copy the whole key (it starts with <code>sk-ant-</code>) and check that your Anthropic account has credit.</td></tr>
+          <tr><td>The view is slow</td><td>Hide what you do not need (<kbd>H</kbd>), close other GPU-heavy apps, use the desktop app on a computer with a dedicated GPU.</td></tr>
+          <tr><td>macOS says the app is damaged</td><td>See <a href="#install">Install</a> — the app is not notarised yet; use <i>Open Anyway</i>.</td></tr>
+          <tr><td>Home says “This browser blocks storage”</td><td>The browser does not let the app keep data (a private window, or blocked site data): films are lost when it closes. Use <b>Save to file…</b>, or allow site data / use the desktop app.</td></tr>
+          <tr><td>The AI chat’s answer is not read</td><td>Copy the <b>whole</b> answer (text around it and a <code>```json</code> block are fine). If the chat stopped half-way, ask it to “continue”, paste all of it, then <b>Read the plan</b> again.</td></tr>
+          <tr><td>AI Frames says <i>ComfyUI not connected</i></td><td>Start ComfyUI with <code>--enable-cors-header</code> and put its address in AI Frames → <b>Settings</b>. Everything else works without it.</td></tr>
+          <tr><td><b>Voice it</b> waits a long time the first time</td><td>The built-in voice downloads its model once (~90 MB): it needs internet that one time.</td></tr>
+          <tr><td>Feedback: where is the picture?</td><td>In your Downloads folder as <code>shottitan-feedback-….png</code>; attach it to the Telegram message or the e-mail yourself.</td></tr>
+          <tr><td>The light theme keeps a dark 3D view</td><td>On purpose: the 3D picture is the same in both themes.</td></tr>
+        </table>
+
+        <h2 id="about">About</h2>
+        <footer class="credits">
+          <div style="color: var(--faint); font-size: 13px; text-transform: uppercase; letter-spacing: 0.12em">Created by</div>
+          <div class="who">Saeed Salarvand</div>
+          <div class="links">
+            <a href="https://instagram.com/Saeed__salarvand" target="_blank" rel="noopener noreferrer">Instagram · Saeed__salarvand</a>
+            <a href="https://t.me/Saeed_VfX" target="_blank" rel="noopener noreferrer">Telegram · Saeed_VfX</a>
+            <a href="https://www.linkedin.com/in/saeed-salarvand/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+          </div>
+          <p style="color: var(--faint); font-size: 13px; margin: 12px 0 0">© 2026 Saeed Salarvand. All rights reserved.</p>
+        </footer>
+      </main>
+    </div>
+  </body>
+</html>
