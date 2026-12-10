@@ -9,7 +9,7 @@
   <a href="https://github.com/saeedsalarvand/previs-studio-app/releases/latest/download/ShotTitan-Setup.exe"><b>⬇ Download for Windows</b></a>
 </p>
 
-<p align="center">Version 1.39.0 (public beta) · Windows 10 / 11 · free · works fully offline</p>
+<p align="center">Version 1.40.0 (public beta) · Windows 10 / 11 · free · works fully offline</p>
 
 > **This is a public beta.** Everything works, but you may still meet bugs. Save often, and please tell us what breaks (see [Feedback](#feedback)).
 
